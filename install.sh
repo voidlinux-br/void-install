@@ -4,7 +4,7 @@
 #  install.sh
 #  Created: 2023/01/10
 #  Altered: 2024/09/23
-#  Updated: ter 06 jan 2026 22:00:53 -04
+#  Updated: qui 03 dez 2026 17:13:57 -04
 #
 #  Copyright (c) 2019-2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #  Copyright (c) 2025-2026, VoidLinuxBR Team
@@ -75,7 +75,7 @@ files_bin="void-install"
 files_home="LICENSE README.md"
 files_lang="void-install"
 files_blob="void-x86_64-base-custom-current.tar.xz"
-idioma="en es it de fr ru zh-CN zh-TW ja ko"
+idioma="en es it de fr ru zh_CN zh_TW ja ko pt_BR"
 
 tmpDir="$HOME/void-install"
 dir_locale="usr/share/locale"

@@ -4,7 +4,7 @@
 #
 #  void-install
 #  Created: 2022/12/24
-#  Updated: sex 20 nov 2026 20:36:58 -04
+#  Updated: qua 09 dez 2026 23:25:05 -04
 #
 #  Copyright (c) 2022-2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #  All rights reserved.
@@ -29,7 +29,16 @@
 #  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 #  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ##############################################################################
-export LANGUAGE="${LANGUAGE:-pt_BR}"
+# Idioma do instalador: segue o locale da sessão (o live define o LANG pelo
+# idioma escolhido no boot). Sem locale definido (ou C/POSIX), usa pt_BR.
+_lang="${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}"
+_lang="${_lang%%.*}"
+case "$_lang" in
+'' | C | POSIX) _lang=pt_BR ;;
+esac
+export LANGUAGE="${LANGUAGE:-$_lang}"
+unset _lang
+command -v gettext >/dev/null 2>&1 || gettext() { printf '%s' "$1"; }
 export TEXTDOMAINDIR=/usr/share/locale
 export TEXTDOMAIN=void-install
 export VOIDBR_INSTALLER=true
@@ -52,7 +61,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='3.11.21-20261120'
+readonly _VERSION_='3.11.28-20261209'
 declare -g DEPENDENCIES=(dialog rsync awk tar sed cat grep sort tr
 	chroot blkid fdisk parted lsblk curl xz tee
 	mkfs.vfat mkfs.xfs mkfs.ntfs mkfs.jfs mkfs.btrfs mkfs.f2fs mkfs.nilfs2
@@ -313,12 +322,13 @@ readconf() {
 
 check_gettext() {
 	# 1. Se o gettext já estiver disponível, não faz nada e retorna sucesso
-	if command -v gettext >/dev/null; then
+	#    (type -P: ignora a função gettext() de fallback definida no início)
+	if type -P gettext >/dev/null; then
 		return 0
 	fi
 	# 2. Segurança: Operações de pacotes exigem root
 	if ((EUID != 0)); then
-		echo -e "${red}erro: você não pode realizar esta operação a menos que seja root.${reset}"
+		echo -e "${red}$(gettext 'erro: você não pode realizar esta operação a menos que seja root.')${reset}"
 		exit 1
 	fi
 	echo -e "Distro detectada: ${green}${DISTRO}${reset}"
@@ -329,20 +339,20 @@ check_gettext() {
 
 	# Se a distro atual não existir no mapa, precisamos avisar e parar
 	if [[ -z "$cmd" ]]; then
-		echo -e "${red}Erro: Nenhuma configuração de pacotes encontrada para a distro: '$DISTRO'${reset}"
+		echo -e "${red}$(gettext 'Erro: Nenhuma configuração de pacotes encontrada para a distro:') '$DISTRO'${reset}"
 		exit 1
 	fi
 
 	# 4. Prompt ao usuário (usando sua função readconf)
 	# Se gettext não existe, as mensagens ainda precisam ser via echo/printf
 	if readconf "${red}FALHA:${reset} ${cyan}Pacote/Comando 'gettext' não encontrado. Instalar dependências base agora?${reset}"; then
-		echo -e "${blue}::${reset} Preparando ambiente para ${green}${DISTRO}${reset}..."
+		echo -e "${blue}::${reset} $(gettext 'Preparando ambiente para') ${green}${DISTRO}${reset}..."
 		# Execução dinâmica: $cmd (gerenciador) + $pkgs (lista de pacotes)
 		if ! $cmd $pkgs; then
-			echo -e "${red}Erro Crítico:${reset} A instalação dos pacotes básicos falhou."
+			echo -e "${red}$(gettext 'Erro Crítico:')${reset} $(gettext 'A instalação dos pacotes básicos falhou.')"
 			exit 1
 		fi
-		echo -e "${green}Sucesso:${reset} Dependências instaladas."
+		echo -e "${green}$(gettext 'Sucesso:')${reset} $(gettext 'Dependências instaladas.')"
 	else
 		# Se o usuário negar a instalação de ferramentas básicas, o instalador não tem como seguir
 		echo -e "${yellow}Aviso:${reset} O gettext é indispensável para as traduções. Saindo..."
@@ -359,7 +369,7 @@ check_dependencies() {
 	clear
 	reset
 	for d in "${DEPENDENCIES[@]}"; do
-		if [[ -z $(command -v "$d") ]]; then
+		if [[ -z $(type -P "$d") ]]; then
 			if has_command dialog; then
 				sh_info_msg "${RED} ✗ ${RST} ${cmsg_CommandNotFound} ${CYAN}'$d'${RST}"
 			else
@@ -387,9 +397,9 @@ check_dependencies() {
 	# Se a distro atual não existir no mapa, precisamos avisar e parar
 	if [[ -z "$cmd" ]]; then
 		if has_command dialog; then
-			alerta "${APP}" "${RED}Erro: Nenhuma configuração de pacotes encontrada para a distro: '$DISTRO'${RST}"
+			alerta "${APP}" "${RED}$(gettext 'Erro: Nenhuma configuração de pacotes encontrada para a distro:') '$DISTRO'${RST}"
 		else
-			echo -e "${red}Erro: Nenhuma configuração de pacotes encontrada para a distro: '$DISTRO'${rst}"
+			echo -e "${red}$(gettext 'Erro: Nenhuma configuração de pacotes encontrada para a distro:') '$DISTRO'${rst}"
 		fi
 		exit 1
 	fi
@@ -398,40 +408,40 @@ check_dependencies() {
 	if has_command dialog; then
 		if conf "${APP}" \
 			"\n${BOLD}${RED} ✗ ${RST} ${cmsg_CommandNotFound} ${CYAN}'${aCmdNotFound[*]}'${RST}" \
-			"\n\n${YELLOW}Instalar dependências base agora ?"; then
+			"\n\n${YELLOW}$(gettext 'Instalar dependências base agora ?')"; then
 			lprossiga=true
 		fi
 	else
 		echo
-		if readconf "${cyan}Instalar dependências base agora?${rst}"; then
+		if readconf "${cyan}$(gettext 'Instalar dependências base agora ?')${rst}"; then
 			lprossiga=true
 		fi
 	fi
 
 	if $lprossiga; then
 		if has_command dialog; then
-			sh_info_msg "${BLUE}::${RST} Preparando ambiente para ${GREEN}${DISTRO}${RST}..."
+			sh_info_msg "${BLUE}::${RST} $(gettext 'Preparando ambiente para') ${GREEN}${DISTRO}${RST}..."
 		else
-			echo -e "${blue}::${reset} Preparando ambiente para ${green}${DISTRO}${rst}..."
+			echo -e "${blue}::${reset} $(gettext 'Preparando ambiente para') ${green}${DISTRO}${rst}..."
 		fi
 		# Execução dinâmica: $cmd (gerenciador) + $pkgs (lista de pacotes)
 		if ! $cmd $pkgs; then
 			if has_command dialog; then
-				alerta "${APP}" "${RED}Erro Crítico:${RST} A instalação dos pacotes básicos falhou."
+				alerta "${APP}" "${RED}$(gettext 'Erro Crítico:')${RST} $(gettext 'A instalação dos pacotes básicos falhou.')"
 			else
-				echo -e "${red}Erro Crítico:${reset} A instalação dos pacotes básicos falhou."
+				echo -e "${red}$(gettext 'Erro Crítico:')${reset} $(gettext 'A instalação dos pacotes básicos falhou.')"
 			fi
 			exit 1
 		fi
-		echo -e "${green}Sucesso:${reset} Dependências instaladas."
+		echo -e "${green}$(gettext 'Sucesso:')${reset} $(gettext 'Dependências instaladas.')"
 		touch "$TMP_FILE"
 		exec "$0" "$@"
 	else
 		# Se o usuário negar a instalação de ferramentas básicas, o instalador não tem como seguir
 		if has_command dialog; then
-			alerta "${APP}" "${YELLOW}Aviso:${RST} Os comandos são indispensáveis. Saindo..."
+			alerta "${APP}" "${YELLOW}$(gettext 'Aviso:')${RST} $(gettext 'Os comandos são indispensáveis. Saindo...')"
 		else
-			echo -e "${yellow}Aviso:${rst} Os comandos são indispensáveis. Saindo..."
+			echo -e "${yellow}$(gettext 'Aviso:')${rst} $(gettext 'Os comandos são indispensáveis. Saindo...')"
 		fi
 		exit 1
 	fi
@@ -1340,6 +1350,14 @@ replicate() {
 	local Var
 	printf -v Var %"$2s" " "
 	echo "${Var// /$1}"
+}
+
+# sh_lbl "texto" largura -> "texto......" (completa com pontos até a largura)
+sh_lbl() {
+	local t="$1" w="$2" n
+	n=$((w - ${#t}))
+	((n < 0)) && n=0
+	printf '%s%s' "$t" "$(printf '%*s' "$n" '' | tr ' ' '.')"
 }
 
 padr() {
@@ -2639,8 +2657,13 @@ sh_update_rc_conf() {
       sed -i -e "s|#\?HARDWARECLOCK=.*|HARDWARECLOCK=${AConfLocale[_CLOCK]}|g" $cfile_rc
       sed -i -e "s|FONT=.*|FONT=${AConfLocale[_FONT]}|g" $cfile_rc
       sed -i -e "s|#\?FONT=.*|FONT=${AConfLocale[_FONT]}|g" $cfile_rc
-      sed -i -e "s|KEYMAP=.*|KEYMAP=${AConfLocale[_KEYMAP]}|g" $cfile_rc
-      sed -i -e "s|#\?KEYMAP=.*|KEYMAP=${AConfLocale[_KEYMAP]}|g" $cfile_rc
+      # KEYMAP + teclado gráfico (XKB_*) pelo voidbr-keyboard (voidbr-utils);
+      # sem ele, grava só o KEYMAP
+      if [[ -x /usr/local/bin/voidbr-keyboard ]]; then
+        /usr/local/bin/voidbr-keyboard --quiet --root "$dir_install" "${AConfLocale[_KEYMAP]}"
+      else
+        sed -i -e "s|#\?KEYMAP=.*|KEYMAP=${AConfLocale[_KEYMAP]}|g" $cfile_rc
+      fi
       sed -i -e "s|TIMEZONE=.*|TIMEZONE=${AConfLocale[_TIMEZONE]}|g" $cfile_rc
       sed -i -e "s|#\?TIMEZONE=.*|TIMEZONE=${AConfLocale[_TIMEZONE]}|g" $cfile_rc
     fi
@@ -2703,27 +2726,43 @@ sh_update_console() {
 }
 
 sh_update_Xkeymap() {
-	if [[ "${AConfLocale[_KEYMAP]}" != 'br-abnt2' ]]; then
-		return 0
+	# Teclado do X11 a partir do KEYMAP escolhido, convertido pelo voidbr-keyboard
+	# (voidbr-utils), para qualquer teclado da tabela de conversão. Teclado fora
+	# da tabela: não cria o arquivo. Sem o voidbr-keyboard (ISO antiga com o
+	# void-install atualizado), mantém o comportamento anterior: só br-abnt2.
+	local xkb_layout="" xkb_model="" xkb_variant="" xkb_options="" line
+	local xconf="$dir_install/etc/X11/xorg.conf.d/10-keyboard.conf"
+
+	if [[ -x /usr/local/bin/voidbr-keyboard ]]; then
+		while IFS= read -r line; do
+			case "$line" in
+			XKB_LAYOUT=*) xkb_layout="${line#XKB_LAYOUT=}" ;;
+			XKB_MODEL=*) xkb_model="${line#XKB_MODEL=}" ;;
+			XKB_VARIANT=*) xkb_variant="${line#XKB_VARIANT=}" ;;
+			XKB_OPTIONS=*) xkb_options="${line#XKB_OPTIONS=}" ;;
+			esac
+		done < <(/usr/local/bin/voidbr-keyboard --quiet --xkb "${AConfLocale[_KEYMAP]}" 2>/dev/null)
+		xkb_layout="${xkb_layout//\"/}"
+		xkb_model="${xkb_model//\"/}"
+		xkb_variant="${xkb_variant//\"/}"
+		xkb_options="${xkb_options//\"/}"
+	elif [[ "${AConfLocale[_KEYMAP]}" == 'br-abnt2' ]]; then
+		xkb_layout="br" xkb_model="pc105" xkb_variant="abnt2" xkb_options=""
 	fi
+	[[ -z "$xkb_layout" ]] && return 0
 
 	sh_info_msg "${cmsg_Ajustando} ${cmsg_Teclado,,} ${AConfLocale[_KEYMAP]} (X11)"
-	if [[ ! -d "$dir_install/etc/X11/xorg.conf.d" ]]; then
-		mkdir -p "$dir_install/etc/X11/xorg.conf.d"
-	fi
-
-	if [[ ! -e "$dir_install/etc/X11/xorg.conf.d/10-keyboard.conf" ]]; then
-		cat >"$dir_install/etc/X11/xorg.conf.d/10-keyboard.conf" <<EOF
+	mkdir -p "$dir_install/etc/X11/xorg.conf.d"
+	cat >"$xconf" <<EOF
 Section "InputClass"
-   Identifier "Keyboard Br Abnt2"
+   Identifier "Keyboard ${AConfLocale[_KEYMAP]}"
    MatchIsKeyboard "on"
-   Option "XkbModel" "pc105"
-   Option "XkbLayout" "br"
-   Option "XkbVariant" "abnt2"
-   Option "XKbOptions" ""
+   Option "XkbModel" "${xkb_model}"
+   Option "XkbLayout" "${xkb_layout}"
+   Option "XkbVariant" "${xkb_variant}"
+   Option "XkbOptions" "${xkb_options}"
 EndSection
 EOF
-	fi
 }
 
 sh_check_util_fs() {
@@ -2929,10 +2968,19 @@ sh_make_user() {
 	local user="${AsUser[cuser]}"
 
 	sh_cmd_job "$(gettext 'Removendo link do instalador')" "
-    rm -f $dir_install/etc/skel/'Área de trabalho'/void-install.desktop
-    rm -f $dir_install/etc/skel/Área\ de\ trabalho/void-install.desktop
-    rm -f $dir_install/etc/skel/'Área de trabalho'/voidbr-install.desktop
-    rm -f $dir_install/etc/skel/Área\ de\ trabalho/voidbr-install.desktop
+    find $dir_install/etc/skel -maxdepth 2 -type f \( -name void-install.desktop -o -name voidbr-install.desktop \) -delete
+  " $err_not_fatal
+
+	# Fonte local: o rsync do squashfs trouxe o /etc/skel/.bash_profile do live,
+	# em que o mkiso acrescentou o bloco que abre o void-install no tty1 (entrada
+	# "Instalar" do menu, voidbr.autoinstall no cmdline). Esse bloco não serve no
+	# sistema instalado: remove do comentário "# Instalado pelo mkiso" até o 'fi'
+	# que fecha o if. Antes do useradd -m e da cópia do skel para o root, para
+	# que nenhum dos dois herde o bloco. Sem o bloco (fonte rede), não muda nada.
+	sh_cmd_job "$(gettext 'Removendo autoexec do instalador do .bash_profile')" "
+    [ -f $dir_install/etc/skel/.bash_profile ] &&
+      sed -i '/^[[:space:]]*# Instalado pelo mkiso/,/^[[:space:]]*fi[[:space:]]*\$/d' $dir_install/etc/skel/.bash_profile
+    true
   " $err_not_fatal
 
 	if [[ -n "${AsUser[cuser]}" ]]; then
@@ -2956,10 +3004,7 @@ sh_make_user() {
    " $err_not_fatal
 
 	sh_cmd_job "$(gettext 'Removendo link do instalador')" "
-    rm -f $dir_install/home/$user/'Área de trabalho'/void-install.desktop
-    rm -f $dir_install/home/$user/Área\ de\ trabalho/void-install.desktop
-    rm -f $dir_install/home/$user/'Área de trabalho'/voidbr-install.desktop
-    rm -f $dir_install/home/$user/Área\ de\ trabalho/voidbr-install.desktop
+    find $dir_install/home/$user -maxdepth 2 -type f \( -name void-install.desktop -o -name voidbr-install.desktop \) -delete
   " $err_not_fatal
 
 	local _desktop_files=(voidbr-install.desktop void-install.desktop weston.desktop labwc.desktop)
@@ -3501,7 +3546,7 @@ sh_fluxbox_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-fluxbox-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 
 	if [[ -f "$dir_install/home/${AsUser[cuser]}/.fluxbox/startup" ]]; then
 		sed -e "/xmodmap/s//# xmodmap/" -i "$dir_install/home/${AsUser[cuser]}/.fluxbox/startup" 2>&1 | tee -i -a "$BOOTLOG" >$LOGGER
@@ -3517,7 +3562,7 @@ sh_plasma_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-plasma-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_bspwm_meta_package() {
@@ -3526,7 +3571,7 @@ sh_bspwm_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-bspwm-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_enlightenment_meta_package() {
@@ -3535,7 +3580,7 @@ sh_enlightenment_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-enlightenment-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_cinnamon_meta_package() {
@@ -3544,7 +3589,7 @@ sh_cinnamon_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-cinnamon-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_xfce_meta_package() {
@@ -3553,7 +3598,7 @@ sh_xfce_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-xfce-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_base_meta_package() {
@@ -3563,7 +3608,7 @@ sh_base_meta_package() {
 	)
 
 	if $LONLY_TTY; then
-		sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+		sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 	fi
 }
 
@@ -3575,7 +3620,7 @@ sh_server_meta_package() {
 		ldns
 	)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_xorg_meta_package() {
@@ -3584,7 +3629,7 @@ sh_xorg_meta_package() {
 		voidbr-xorg-minimal
 	)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 	# Marcador do autostartx. Modo xorg é teste do stack X (servidor + xterm,
 	# sem WM nem DM); o if com startx vive no .bash_profile do
 	# voidbr-base-config e aqui fica só o gatilho, porque aquele arquivo é do
@@ -3603,7 +3648,7 @@ sh_gnome_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-gnome-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_i3_meta_package() {
@@ -3612,7 +3657,7 @@ sh_i3_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-i3-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_mango_meta_package() {
@@ -3621,7 +3666,7 @@ sh_mango_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-mango-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_umbriel_meta_package() {
@@ -3630,7 +3675,7 @@ sh_umbriel_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-umbriel-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_cosmic_meta_package() {
@@ -3639,7 +3684,7 @@ sh_cosmic_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-cosmic-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_sway_meta_package() {
@@ -3648,7 +3693,7 @@ sh_sway_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-sway-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_hyprland_meta_package() {
@@ -3657,7 +3702,7 @@ sh_hyprland_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-hyprland-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_river_meta_package() {
@@ -3666,7 +3711,7 @@ sh_river_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-river-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_mate_meta_package() {
@@ -3675,7 +3720,7 @@ sh_mate_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-mate-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_lxde_meta_package() {
@@ -3684,7 +3729,7 @@ sh_lxde_meta_package() {
 	apkgs+=(voidbr-base-config)
 	apkgs+=(voidbr-lxde-config)
 
-	sh_install_pkgs_in_chroot "Instalando ${DE}" "${apkgs[*]}"
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
 sh_backup_partitions() {
@@ -3940,7 +3985,7 @@ sh_check_disk_health() {
 	local st_estrutura=0 st_hardware=0
 	local report=""
 	local errors=""
-	local smart="Não disponível"
+	local smart=""
 
 	model=$(lsblk -dn -o MODEL "$disk" 2>/dev/null | xargs)
 	serial=$(lsblk -dn -o SERIAL "$disk" 2>/dev/null | xargs)
@@ -3954,10 +3999,10 @@ sh_check_disk_health() {
 		tran="sata"
 	fi
 
-	report+="Disco.............: ${CYAN}$disk${RESET}\n"
-	report+="Modelo............: ${CYAN}${model:-Desconhecido}${RESET}\n"
+	report+="$(sh_lbl "$(gettext 'Disco')" 18): ${CYAN}$disk${RESET}\n"
+	report+="$(sh_lbl "$(gettext 'Modelo')" 18): ${CYAN}${model:-$(gettext 'Desconhecido')}${RESET}\n"
 	report+="Serial............: ${CYAN}${serial:-N/A}${RESET}\n"
-	report+="Tamanho...........: ${CYAN}$size${RESET}\n"
+	report+="$(sh_lbl "$(gettext 'Tamanho')" 18): ${CYAN}$size${RESET}\n"
 	report+="Interface.........: ${CYAN}${tran:-N/A}${RESET}\n\n"
 
 	# --------------------------------------------------------
@@ -3974,21 +4019,21 @@ sh_check_disk_health() {
 	if [[ -z "$pttype" ]]; then
 		if LC_ALL=C fdisk -l "$disk" 2>/dev/null | grep -qi "Disklabel type: gpt"; then
 			pttype="gpt"
-			report+="Tabela............: ${YELLOW}GPT (lsblk não detectou)${RESET}\n"
-			report+="Aviso.............: ${YELLOW}libblkid falhou ao detectar GPT; usado fallback via fdisk.${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'Tabela')" 18): ${YELLOW}GPT ($(gettext 'lsblk não detectou'))${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'Aviso')" 18): ${YELLOW}$(gettext 'libblkid falhou ao detectar GPT; usado fallback via fdisk.')${RESET}\n"
 			((st_estrutura < 1)) && st_estrutura=1
 		elif LC_ALL=C fdisk -l "$disk" 2>/dev/null | grep -qi "Disklabel type: dos"; then
 			pttype="dos"
-			report+="Tabela............: ${GREEN}DOS/MBR${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'Tabela')" 18): ${GREEN}DOS/MBR${RESET}\n"
 		else
 			# Disco sem tabela nenhuma (novo ou recém-zerado) é um
 			# ESTADO, não um defeito de hardware — não deve subir a
 			# status crítico.
-			report+="Tabela............: ${YELLOW}Não detectada (disco sem partições?)${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'Tabela')" 18): ${YELLOW}$(gettext 'Não detectada (disco sem partições?)')${RESET}\n"
 			((st_estrutura < 1)) && st_estrutura=1
 		fi
 	else
-		report+="Tabela............: ${GREEN}${pttype^^}${RESET}\n"
+		report+="$(sh_lbl "$(gettext 'Tabela')" 18): ${GREEN}${pttype^^}${RESET}\n"
 	fi
 
 	# --------------------------------------------------------
@@ -4017,9 +4062,9 @@ sh_check_disk_health() {
 
 		sig=$(dd if="$disk" bs="$ss" skip=1 count=1 status=none 2>/dev/null | head -c 8)
 		if [[ "$sig" == "EFI PART" ]]; then
-			report+="GPT Primária......: ${GREEN}OK${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'GPT Primária')" 18): ${GREEN}OK${RESET}\n"
 		else
-			report+="GPT Primária......: ${RED}FALHOU${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'GPT Primária')" 18): ${RED}$(gettext 'FALHOU')${RESET}\n"
 			st_estrutura=2
 		fi
 
@@ -4028,7 +4073,7 @@ sh_check_disk_health() {
 			if [[ "$sig" == "EFI PART" ]]; then
 				report+="GPT Backup........: ${GREEN}OK${RESET}\n"
 			else
-				report+="GPT Backup........: ${RED}FALHOU${RESET}\n"
+				report+="GPT Backup........: ${RED}$(gettext 'FALHOU')${RESET}\n"
 				((st_estrutura < 2)) && st_estrutura=1
 			fi
 		fi
@@ -4037,9 +4082,9 @@ sh_check_disk_health() {
 		local mbr_sig
 		mbr_sig=$(dd if="$disk" bs=1 skip=510 count=2 status=none 2>/dev/null | od -An -tx1 | tr -d ' \n')
 		if [[ "$mbr_sig" == "55aa" ]]; then
-			report+="Assinatura MBR....: ${GREEN}OK (0x55AA)${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'Assinatura MBR')" 18): ${GREEN}OK (0x55AA)${RESET}\n"
 		else
-			report+="Assinatura MBR....: ${RED}FALHOU${RESET}\n"
+			report+="$(sh_lbl "$(gettext 'Assinatura MBR')" 18): ${RED}$(gettext 'FALHOU')${RESET}\n"
 			st_estrutura=2
 		fi
 		;;
@@ -4057,12 +4102,12 @@ sh_check_disk_health() {
 	blkid_rc=$?
 	case "$blkid_rc" in
 	0) report+="blkid.............: ${GREEN}OK${RESET}\n" ;;
-	2) report+="blkid.............: ${GREEN}Sem assinatura detectada${RESET}\n" ;;
+	2) report+="blkid.............: ${GREEN}$(gettext 'Sem assinatura detectada')${RESET}\n" ;;
 	*)
 		if grep -qiE "permission denied|operation not permitted" <<<"$blkid_err"; then
-			report+="blkid.............: ${YELLOW}Sem permissão para verificar (ambiente restrito?)${RESET}\n"
+			report+="blkid.............: ${YELLOW}$(gettext 'Sem permissão para verificar (ambiente restrito?)')${RESET}\n"
 		else
-			report+="blkid.............: ${RED}FALHOU (rc=$blkid_rc)${RESET}\n"
+			report+="blkid.............: ${RED}$(gettext 'FALHOU') (rc=$blkid_rc)${RESET}\n"
 		fi
 		((st_estrutura < 1)) && st_estrutura=1
 		;;
@@ -4076,12 +4121,12 @@ sh_check_disk_health() {
 	local wipefs_err
 	wipefs_err=$(LC_ALL=C wipefs -n "$disk" 2>&1 >/dev/null)
 	if [[ -z "$wipefs_err" ]]; then
-		report+="wipefs (consulta).: ${GREEN}OK${RESET}\n"
+		report+="wipefs ($(gettext 'consulta')).: ${GREEN}OK${RESET}\n"
 	else
 		if grep -qiE "permission denied|operation not permitted" <<<"$wipefs_err"; then
-			report+="wipefs (consulta).: ${YELLOW}Sem permissão para verificar (ambiente restrito?)${RESET}\n"
+			report+="wipefs ($(gettext 'consulta')).: ${YELLOW}$(gettext 'Sem permissão para verificar (ambiente restrito?)')${RESET}\n"
 		else
-			report+="wipefs (consulta).: ${RED}FALHOU${RESET}\n"
+			report+="wipefs ($(gettext 'consulta')).: ${RED}$(gettext 'FALHOU')${RESET}\n"
 		fi
 		((st_estrutura < 1)) && st_estrutura=1
 	fi
@@ -4105,7 +4150,7 @@ sh_check_disk_health() {
 			}
 		done
 
-		[[ -z "$smart" || "$smart" == "Não disponível" ]] && smart="Indisponível (USB pode exigir -d sat)"
+		[[ -z "$smart" ]] && smart="$(gettext 'Indisponível (USB pode exigir -d sat)')"
 		report+="SMART.............: $smart\n"
 
 		if echo "$smart" | grep -qiE 'FAILED|BAD'; then
@@ -4159,7 +4204,7 @@ sh_check_disk_health() {
 
 			if [[ "$avail_spare" =~ ^[0-9]+$ && "$avail_thresh" =~ ^[0-9]+$ ]]; then
 				if ((avail_spare <= avail_thresh)); then
-					report+="  Available Spare...........: ${RED}${avail_spare}% (limite ${avail_thresh}%)${RESET}\n"
+					report+="  Available Spare...........: ${RED}${avail_spare}% ($(gettext 'limite') ${avail_thresh}%)${RESET}\n"
 					((st_hardware < 2)) && st_hardware=2
 				else
 					report+="  Available Spare...........: ${GREEN}${avail_spare}%${RESET}\n"
@@ -4175,10 +4220,10 @@ sh_check_disk_health() {
 			attr_out=$(smartctl -A $smart_dtype "$disk" 2>/dev/null)
 			for attr_id in 5 187 197 198; do
 				case "$attr_id" in
-				5) attr_name="Setores realocados......" ;;
-				187) attr_name="Erros não corrigidos....." ;;
-				197) attr_name="Setores pendentes........" ;;
-				198) attr_name="Setores incorrig. offline" ;;
+				5) attr_name="$(sh_lbl "$(gettext 'Setores realocados')" 25)" ;;
+				187) attr_name="$(sh_lbl "$(gettext 'Erros não corrigidos')" 25)" ;;
+				197) attr_name="$(sh_lbl "$(gettext 'Setores pendentes')" 25)" ;;
+				198) attr_name="$(sh_lbl "$(gettext 'Setores incorrig. offline')" 25)" ;;
 				esac
 				attr_raw=$(awk -v id="$attr_id" '$1==id {print $NF}' <<<"$attr_out")
 				[[ -z "$attr_raw" ]] && continue
@@ -4202,7 +4247,7 @@ sh_check_disk_health() {
 			done
 		fi
 	else
-		report+="SMART.............: Não instalado\n"
+		report+="SMART.............: $(gettext 'Não instalado')\n"
 	fi
 
 	# --------------------------------------------------------
@@ -4215,7 +4260,7 @@ sh_check_disk_health() {
 	errors=$(dmesg | grep -E "\b${dev}[0-9]*\b" | tail -5)
 
 	if [[ -n "$errors" ]]; then
-		report+="\n${CYAN}Erros recentes:${RESET}\n"
+		report+="\n${CYAN}$(gettext 'Erros recentes:')${RESET}\n"
 		report+="${YELLOW}$errors${RESET}\n"
 		if grep -qiE "I/O error|Buffer I/O|blk_update_request|critical medium error|end_request" <<<"$errors"; then
 			((st_hardware < 2)) && st_hardware=2
@@ -4230,14 +4275,14 @@ sh_check_disk_health() {
 
 	report+="\n"
 	case "$st_estrutura" in
-	0) report+="${GREEN}ESTRUTURA: OK${RESET}\n" ;;
-	1) report+="${YELLOW}ESTRUTURA: AVISOS ENCONTRADOS${RESET}\n" ;;
-	2) report+="${RED}ESTRUTURA: POSSÍVEIS DEFEITOS${RESET}\n" ;;
+	0) report+="${GREEN}$(gettext 'ESTRUTURA'): OK${RESET}\n" ;;
+	1) report+="${YELLOW}$(gettext 'ESTRUTURA'): $(gettext 'AVISOS ENCONTRADOS')${RESET}\n" ;;
+	2) report+="${RED}$(gettext 'ESTRUTURA'): $(gettext 'POSSÍVEIS DEFEITOS')${RESET}\n" ;;
 	esac
 	case "$st_hardware" in
-	0) report+="${GREEN}HARDWARE.: OK${RESET}" ;;
-	1) report+="${YELLOW}HARDWARE.: AVISOS ENCONTRADOS${RESET}" ;;
-	2) report+="${RED}HARDWARE.: POSSÍVEIS DEFEITOS${RESET}" ;;
+	0) report+="${GREEN}$(gettext 'HARDWARE'): OK${RESET}" ;;
+	1) report+="${YELLOW}$(gettext 'HARDWARE'): $(gettext 'AVISOS ENCONTRADOS')${RESET}" ;;
+	2) report+="${RED}$(gettext 'HARDWARE'): $(gettext 'POSSÍVEIS DEFEITOS')${RESET}" ;;
 	esac
 
 	if $lauto; then
@@ -4274,7 +4319,7 @@ sh_check_disk_health() {
 		--colors \
 		--scrollbar \
 		--backtitle "$ccabec" \
-		--title "Diagnóstico do Disco" \
+		--title "$(gettext 'Diagnóstico do Disco')" \
 		--msgbox "$report" \
 		00 00
 
@@ -4290,8 +4335,8 @@ sh_write_disk_health_log() {
 	((state > 0)) || return 0
 	mkdir -p "${dir_install}/var/log"
 	{
-		echo "$(date '+%F %T') void-install: disco ${AConfDisk[_DEVICE]} instalado com estado de hardware $state (1=desgaste, 2=defeito)"
-		((state == 2)) && echo "o usuário foi avisado e confirmou com SEI DO RISCO"
+		echo "$(date '+%F %T') void-install: $(gettext 'disco') ${AConfDisk[_DEVICE]} $(gettext 'instalado com estado de hardware') $state ($(gettext '1=desgaste, 2=defeito'))"
+		((state == 2)) && echo "$(gettext 'o usuário foi avisado e confirmou com SEI DO RISCO')"
 		echo
 		# relatório sem os códigos de cor do dialog
 		echo -e "${AConfDisk[_HEALTH_REPORT]}" | sed 's/\\Z[0-9bBuUrRn]//g'
@@ -5048,13 +5093,13 @@ sh_choose_mirror() {
 				msg "=== ${cmsg_Mirror^^} === void-testmirror" "$last_msg" "$(log_info_msg "$last_msg")"
 				result=$(void-testmirror --nocolor --ping --quiet)
 				evaluate_retval "$?" "$err_not_fatal"
-				[[ -z "$result" ]] && result="${RED}ERRO DESCONHECIDO: void-testmirror não retornou resultado${RESET}"
+				[[ -z "$result" ]] && result="${RED}$(gettext 'ERRO DESCONHECIDO: void-testmirror não retornou resultado')${RESET}"
 				info "=== ${cmsg_Mirror^^} === void-testmirror" "\n$result"
 			else
 				sh_info_msg "Wait... ${cmsg_Gerando} test with void-mirror ${xurl}"
 				evaluate_retval 1 "$err_not_fatal"
-				info "=== ${cmsg_Mirror^^} === void-testmirror" "\n${RED}void-testmirror não foi localizado no \$PATH${RESET}" \
-					"${RED}void-testmirror não foi localizado em $PWD!${RESET}"
+				info "=== ${cmsg_Mirror^^} === void-testmirror" "\n${RED}$(gettext 'void-testmirror não foi localizado no $PATH')${RESET}" \
+					"${RED}$(gettext 'void-testmirror não foi localizado em') $PWD!${RESET}"
 			fi
 			grafico=$oldgrafico
 			continue
@@ -5101,7 +5146,7 @@ sh_check_mirror() {
 
 	if [[ "$check_url" != 200 ]]; then
 		if conf "=== ${cmsg_Mirror^^} ===" \
-			"\n$(gettext "O mirror $url_mirror parece estar offline")" \
+			"\n$(printf "$(gettext 'O mirror %s parece estar offline')" "$url_mirror")" \
 			"\n\n$(gettext "Deseja escolher outro mirror ?")"; then
 			return 1
 		fi
@@ -5606,12 +5651,12 @@ sh_checkdisk() {
 	sh_info_msg "${cmsg_ChecandoParticoesMontadas}: $device"
 	if [[ "$device" == /dev/zram* ]]; then
 		if grep -qw "$device" /proc/swaps; then
-			if ! conf "=== CHECKDISK ===" "\n${BOLD}${RED}ERRO:${RESET} o device: '$device' está ativo como swap (zram). Desativar?\n\n"; then
+			if ! conf "=== CHECKDISK ===" "\n${BOLD}${RED}$(gettext 'ERRO:')${RESET} $(printf "$(gettext "o device: '%s' está ativo como swap (zram). Desativar?")" "$device")\n\n"; then
 				evaluate_retval "$err_fatal" "$err_fatal" "zram ativo (swap): $device"
 				return 1
 			fi
 			swapoff "$device" 2>/dev/null || {
-				evaluate_retval "$err_fatal" "$err_fatal" "falha ao desativar zram: $device"
+				evaluate_retval "$err_fatal" "$err_fatal" "$(gettext 'falha ao desativar zram:') $device"
 				return 1
 			}
 		fi
@@ -5622,7 +5667,7 @@ sh_checkdisk() {
 	# coleta todos os mountpoints das partições do device
 	mnts="$(findmnt -rn -o TARGET,SOURCE | awk -v d="$device" '$2 ~ "^"d {print $1}')"
 	if [[ -n "$mnts" ]]; then
-		if ! conf "=== CHECKDISK ===" "\n${BOLD}${RED}ERRO:${RESET} o device: '$device' tem partições montadas! Desmontar?\n\n"; then
+		if ! conf "=== CHECKDISK ===" "\n${BOLD}${RED}$(gettext 'ERRO:')${RESET} $(printf "$(gettext "o device: '%s' tem partições montadas! Desmontar?")" "$device")\n\n"; then
 			evaluate_retval "$err_fatal" "$err_fatal" \
 				"${cmsg_all_mounted_part}: $mnts"
 			return 1
@@ -5630,7 +5675,7 @@ sh_checkdisk() {
 		# desmonta em ordem reversa (filho -> pai)
 		while read -r mp; do
 			umount "$mp" 2>/dev/null || {
-				evaluate_retval "$err_fatal" "$err_fatal" "falha ao desmontar $mp"
+				evaluate_retval "$err_fatal" "$err_fatal" "$(gettext 'falha ao desmontar') $mp"
 				return 1
 			}
 		done <<<"$(printf '%s\n' "$mnts" | sort -r)"
@@ -5638,7 +5683,7 @@ sh_checkdisk() {
 	# desativa swap do device (swap não aparece no findmnt)
 	while read -r sw; do
 		swapoff "$sw" 2>/dev/null || {
-			evaluate_retval "$err_fatal" "$err_fatal" "falha ao desativar swap: $sw"
+			evaluate_retval "$err_fatal" "$err_fatal" "$(gettext 'falha ao desativar swap:') $sw"
 			return 1
 		}
 	done < <(
@@ -6537,7 +6582,7 @@ sh_configure_dhcpcd_static_ip_dialog() {
 			15 60 6 \
 			"Interface      : " 1 1 "${AsDhcp[IFACE]}" 1 $ncol 20 0 \
 			"IP             : " 2 1 "${AsDhcp[IP]}" 2 $ncol 20 0 \
-			"Máscara (CIDR) : " 3 1 "${AsDhcp[CIDR]}" 3 $ncol 20 0 \
+			"$(gettext 'Máscara (CIDR)') : " 3 1 "${AsDhcp[CIDR]}" 3 $ncol 20 0 \
 			"Gateway        : " 4 1 "${AsDhcp[GATEWAY]}" 4 $ncol 20 0 \
 			"DNS 1          : " 5 1 "${AsDhcp[DNS1]}" 5 $ncol 20 0 \
 			"DNS 2          : " 6 1 "${AsDhcp[DNS2]}" 6 $ncol 20 0 \
@@ -6674,10 +6719,10 @@ sh_choose_dm() {
 		return
 	fi
 
-	aDm[lxdm]="Leve e simples, ideal para computadores antigos, Xorg"
-	aDm[sddm]="Display manager moderno, Xorg e Wayland"
-	aDm[gdm]="Moderno, Xorg e Wayland"
-	aDm[lightdm]="Leve e flexível, Xorg (Wayland limitado)"
+	aDm[lxdm]="$(gettext 'Leve e simples, ideal para computadores antigos, Xorg')"
+	aDm[sddm]="$(gettext 'Display manager moderno, Xorg e Wayland')"
+	aDm[gdm]="$(gettext 'Moderno, Xorg e Wayland')"
+	aDm[lightdm]="$(gettext 'Leve e flexível, Xorg (Wayland limitado)')"
 	aDm[greetd]="Minimal and flexible login manager daemon"
 	aDm[None]="None"
 
@@ -6836,7 +6881,7 @@ display_config() {
                                   \n$(padr "${cmsg_Extra11} :" 30 ' ') \Zb\Z0"${_WINDOWMANAGER[*]}"${RESET}\
                                       \n$(padr "${cmsg_Dm=} :" 30 ' ') \Zb\Z0"${_DISPLAYMANAGER[*]}"${RESET}\
                                             \n$(padr "Audio :" 30 ' ') \Zb\Z0"${AConfAudio[_AUDIOSERVER]}"${RESET}\
-                                     \n$(padr "Customizacao :" 30 ' ') ${YELLOW}$(sh_getTrueFalse "$LCUSTOM") \Zb\Z0${aCustomPackages[*]}${RESET}\
+                                     \n$(padr "$(gettext 'Customização') :" 30 ' ') ${YELLOW}$(sh_getTrueFalse "$LCUSTOM") \Zb\Z0${aCustomPackages[*]}${RESET}\
                                               \n$(padr "Fde :" 30 ' ') \Zb\Z0$(sh_getinfoFde "$LFDE")${RESET}\
                                               \n$(padr "Lvm :" 30 ' ') \Zb\Z0$(sh_getinfoFde "$LVM")${RESET}\
                             \n$(padr "FileSystem/Mountpoint :" 30 ' ') ${BOLD}${GREEN}↓↓↓\
@@ -6846,7 +6891,7 @@ display_config() {
 
 sh_getTrueFalse() {
 	local var="$1"
-	[[ "$var" == 'true' ]] && echo 'Sim' || echo 'Nao'
+	[[ "$var" == 'true' ]] && gettext 'Sim' || gettext 'Não'
 }
 
 sh_getinfoFde() {
@@ -7018,14 +7063,42 @@ sh_confLuksBoot() {
 	AConfFde[uuid]="$xuuidfde"
 
 	if [[ "$usekeyfile" == "true" ]]; then
-		sh_chroot_job "Criando chave aleatória" "dd bs=1 count=64 if=/dev/urandom of=/boot/volume.key"
-		sh_chroot_job "Adicionando a chave ao volume cryptografado" "printf ${AConfFde[passphrase]} | cryptsetup luksAddKey ${AConfFde[partition]} /boot/volume.key --key-file=-"
-		sh_chroot_job "Alterando permissões para proteger a chave" "chmod 000 /boot/volume.key; chmod -R g-rwx,o-rwx /boot"
+		sh_chroot_job "$(gettext 'Criando chave aleatória')" "dd bs=1 count=64 if=/dev/urandom of=/boot/volume.key"
+		sh_chroot_job "$(gettext 'Adicionando a chave ao volume criptografado')" "printf ${AConfFde[passphrase]} | cryptsetup luksAddKey ${AConfFde[partition]} /boot/volume.key --key-file=-"
+		sh_chroot_job "$(gettext 'Alterando permissões para proteger a chave')" "chmod 000 /boot/volume.key; chmod -R g-rwx,o-rwx /boot"
 		echo "${AConfFde[vg]}	UUID=$xuuidfde	/boot/volume.key	luks" >>"$dir_install/etc/crypttab"
 		echo 'install_items+=" /boot/volume.key /etc/crypttab "' >>"$dir_install/etc/dracut.conf.d/10-crypt.conf"
 	else
 		echo "${AConfFde[vg]}	UUID=$xuuidfde	none	luks" >>"$dir_install/etc/crypttab"
 	fi
+}
+
+# Mesmo esquema da cleanup_spurious_sessions do mkiso (chili-void-mklive):
+# alguns pacotes entram como dependência e deixam um .desktop de sessão que
+# não é a DE instalada. Remove só o .desktop (o pacote/binário fica, porque
+# outra coisa depende dele):
+# - labwc: dependência do XFCE; no flavor labwc a sessão certa é a
+#   voidbr-labwc.desktop (do voidbr-labwc-config), que não é tocada;
+# - weston: transitiva, via alguma dependência Wayland;
+# - sway: compositor do greeter do sddm (dependência do voidbr-sddm-themes);
+#   só é sessão de verdade na edição Sway e na Multi (antiga Fullx).
+# Em instalação local sem atualizar, o squashfs da ISO já vem assim; isto
+# cobre os modos que instalam pacotes da rede (source != local ou LUPDATELOCAL).
+sh_cleanup_spurious_sessions() {
+	local edition f
+
+	edition="$(sh_get_edition)"
+	edition="${edition,,}"
+
+	for f in labwc weston; do
+		rm -f "${dir_install}/usr/share/xsessions/${f}.desktop" \
+			"${dir_install}/usr/share/wayland-sessions/${f}.desktop"
+	done
+
+	if ! $LSWAY && [[ "$edition" != @(sway|multi|fullx) ]]; then
+		rm -f "${dir_install}/usr/share/wayland-sessions/sway.desktop"
+	fi
+	return 0
 }
 
 sh_set_edition_os_release() {
@@ -7155,7 +7228,7 @@ EOF
 		# crypt/lvm agora, sem depender de um hook posterior (xbps-reconfigure)
 		# rodar de fato. O GRUB lê /boot ao vivo, então isso é suficiente aqui
 		# (diferente do Limine, que precisa da cópia feita por update-limine).
-		sh_chroot_job "Regenerando initramfs com suporte a LUKS/LVM" "
+		sh_chroot_job "$(gettext 'Regenerando initramfs com suporte a LUKS/LVM')" "
 		  dracut --force --regenerate-all
     "
 	fi
@@ -7221,7 +7294,7 @@ sh_limineInstall() {
 		# crypt/lvm embutidos. Sem regenerar agora, o update-limine copiaria essa
 		# initramfs "cega" pro LUKS, e o sistema abriria sem pedir senha nenhuma
 		# (na real, ele simplesmente não teria como montar o root criptografado).
-		sh_chroot_job "Regenerando initramfs com suporte a LUKS/LVM" "dracut --force --regenerate-all"
+		sh_chroot_job "$(gettext 'Regenerando initramfs com suporte a LUKS/LVM')" "dracut --force --regenerate-all"
 	fi
 
 	if [[ -f "$dir_install/usr/share/limine/BOOTX64.EFI" && -f "$dir_install/usr/share/limine/limine-bios.sys" ]]; then
@@ -7252,7 +7325,7 @@ sh_limineInstall() {
 		# porque na real é outro sistema (mais antigo) sendo bootado por engano.
 		# Isso vale tanto rodando direto quanto dentro de QEMU/OVMF, já que o
 		# efivarfs do sistema live reflete no mesmo arquivo de NVRAM persistente.
-		sh_chroot_job "Limpando entradas Limine antigas do NVRAM" "
+		sh_chroot_job "$(gettext 'Limpando entradas Limine antigas do NVRAM')" "
       for bootnum in \$(efibootmgr 2>/dev/null | awk -F'Boot|[* ]' '/Limine/{print \$2}'); do
         efibootmgr -b \"\$bootnum\" -B >/dev/null 2>&1
       done
@@ -7349,7 +7422,7 @@ sh_update_etc_issue() {
 }
 
 sh_touch_keys() {
-	sh_cmd_job "Criando chaves" "mkdir -p keys" $err_not_fatal
+	sh_cmd_job "$(gettext 'Criando chaves')" "mkdir -p keys" $err_not_fatal
 
 	cat >keys/60:ae:0c:d6:f0:95:17:80:bc:93:46:7a:89:af:a3:2d.plist <<-EOF
 		<?xml version="1.0" encoding="UTF-8"?>
@@ -7433,15 +7506,15 @@ sh_copy_keys() {
 
 	sh_touch_keys
 	if [[ ! -d $destdirkeys ]]; then
-		sh_cmd_job "Criando diretorio de chaves em $destdirkeys" "mkdir -pv $destdirkeys" $err_not_fatal
+		sh_cmd_job "$(gettext 'Criando diretório de chaves em') $destdirkeys" "mkdir -pv $destdirkeys" $err_not_fatal
 	fi
 
 	if [[ -d keys/ ]]; then
-		sh_cmd_job "Copiando chaves locais para $destdirkeys" "cp -fv keys/*.plist $destdirkeys/" $err_not_fatal
+		sh_cmd_job "$(gettext 'Copiando chaves locais para') $destdirkeys" "cp -fv keys/*.plist $destdirkeys/" $err_not_fatal
 	fi
 
 	if [[ -d /var/db/xbps/keys/ ]]; then
-		sh_cmd_job "Copiando chaves da ISO para $destdirkeys" "cp -fv /var/db/xbps/keys/*.plist $destdirkeys/" $err_not_fatal
+		sh_cmd_job "$(gettext 'Copiando chaves da ISO para') $destdirkeys" "cp -fv /var/db/xbps/keys/*.plist $destdirkeys/" $err_not_fatal
 	fi
 
 }
@@ -7452,7 +7525,7 @@ sh_install_prereqs() {
 	#	REQUIRED_PKGS="base-voidstrap xbps libgcc dash coreutils sed tar gawk limine grub-i386-efi grub-x86_64-efi binutils device-mapper dhclient dracut-network openresolv"
 	REQUIRED_PKGS="base-voidstrap" # xbps tar xz"
 
-	sh_cmd_job "Instalando bootstrap" \
+	sh_cmd_job "$(gettext 'Instalando bootstrap')" \
 		"LC_ALL=C xbps-install --rootdir "$dir_install" --repository=${url_mirror}/current -c $CACHEDIR -y $REQUIRED_PKGS -S"
 }
 
@@ -7728,7 +7801,7 @@ command = "$exec_cmd"
 user = "$cuser"
 EOF
 		else
-			sh_info_msg "Greetd: sessão '${SESSION_NAME}' não encontrada, login automático não configurado"
+			sh_info_msg "Greetd: $(printf "$(gettext "sessão '%s' não encontrada, login automático não configurado")" "${SESSION_NAME}")"
 		fi
 	fi
 }
@@ -8116,6 +8189,9 @@ sh_install() {
 
 			#			sh_install_DE
 
+			# .desktop de sessão que não são da DE instalada (labwc, weston, sway)
+			sh_cleanup_spurious_sessions
+
 			sh_make_user
 			sh_update_hostname
 			sh_update_rc_local
@@ -8431,7 +8507,7 @@ ${BOLD}${WHITE}Partition : ${RED}$_PART\n" 8 75
 	if $LEFI; then
 		if [[ "$(sh_splitarray "${AARRAY_DSK_DEVICES[${AConfDisk[_BOOTLOADER]}]}" 7)" != "gpt" ]]; then
 			if ! infoconf "${cmsg_Disco}" "$(fdisk -l "${AConfDisk[_BOOTLOADER]}")" \
-				"$(gettext "${YELLOW}=== UEFI ===")" "${BOLD}${RED}$(gettext "AVISO:") ${RESET}\
+				"${YELLOW}=== UEFI ===" "${BOLD}${RED}$(gettext "AVISO:") ${RESET}\
 $(gettext "O sistema foi iniciado em modo UEFI, mas o disco selecionado para instalar o bootloader não possui tabela GPT.")\n\
 $(gettext "Para instalação em modo UEFI, o disco precisa usar GPT.")\n\
 $(gettext "Refaça a tabela de partição como GPT ou escolha outro disco.")\n\n\
@@ -8503,7 +8579,7 @@ Bootloader : ${AConfDisk[_BOOTLOADER]}\n\
 	LFS=false
 	LPARTITION=false
 	if [ "$rootfound" -eq 0 ]; then
-		${DIALOG} --colors --msgbox "${BOLD}${RED}ERRO:${RESET} o ponto de montagem do sistema de arquivos raiz (/) ainda não foi configurado." 8 75
+		${DIALOG} --colors --msgbox "${BOLD}${RED}$(gettext 'ERRO:')${RESET} $(gettext 'o ponto de montagem do sistema de arquivos raiz (/) ainda não foi configurado.')" 8 75
 		return 1
 	elif [ $LEFI == "true" -a "$bootfound" -eq 0 ]; then
 		info "=== UEFI ===" "\n\
@@ -10078,7 +10154,7 @@ sh_make_fsFde() {
 	# dessa mesma partição faz o luksFormat falhar com "dispositivo em uso".
 	sh_close_stale_crypto "${AConfFde[partition]}"
 
-	sh_info_msg "Formatando e cryptografando a unidade : ${AConfFde[partition]}"
+	sh_info_msg "$(gettext 'Formatando e criptografando a unidade') : ${AConfFde[partition]}"
 	printf "${AConfFde[passphrase]}" | cryptsetup luksFormat --type luks1 --batch-mode "${AConfFde[partition]}" --key-file=- -v 2>&1 | tee -i -a "$BOOTLOG" >"$LOGGER"
 	evaluate_retval "${PIPESTATUS[1]}"
 
@@ -10143,12 +10219,12 @@ sh_make_fsLvm() {
 	if $LFDE; then
 		:
 	else
-		sh_info_msg "Criando a unidade fisica LVM: ${AConfFde[vg]}"
+		sh_info_msg "$(gettext 'Criando a unidade física LVM:') ${AConfFde[vg]}"
 		pvcreate -ff "${AConfFde[partition]}" 2>&1 | tee -i -a "$BOOTLOG" >"$LOGGER"
 		evaluate_retval "${PIPESTATUS[0]}"
 	fi
 
-	sh_info_msg "Criando o grupo de volumes LVM: ${AConfFde[vg]}"
+	sh_info_msg "$(gettext 'Criando o grupo de volumes LVM:') ${AConfFde[vg]}"
 	if $LFDE; then
 		vgcreate -ff "${AConfFde[vg]}" "/dev/mapper/${AConfFde[vg]}" 2>&1 | tee -i -a "$BOOTLOG" >"$LOGGER"
 	else
@@ -10169,7 +10245,7 @@ sh_make_fsLvm() {
 		[[ -z "$size" ]] && continue
 
 		label="$(sh_splitarray "${AmntpointFDE[$i]}" 1)"
-		sh_info_msg "Criando o volume lógico: $label"
+		sh_info_msg "$(gettext 'Criando o volume lógico:') $label"
 		if [[ "$lvunit" = "%" ]]; then
 			lvcreate --yes --name "$label" -l "${size}FREE" "${AConfFde[vg]}" 2>&1 | tee -i -a "$BOOTLOG" >"$LOGGER"
 		else
@@ -10471,7 +10547,7 @@ $cLB7 ${ccolor}↵ ENTER${RESET} ou ${ccolor}BARRA DE ESPAÇO${RESET} $cLB8"
 	cmsg_ExtraIso=$(gettext "Detectado boot via ISO ↓ é recomendável instalar ↓")
 	cmsg_ExtraNotIso=$(gettext "ISO não detectada ↓ é recomendável usar NETWORK ou NETWORKFULL ↓")
 	cmsg_ExtraNotHostVoid=$(gettext "Host VOID não detectado ↓ é recomendável usar NETWORK ↓")
-	welcome=$(gettext "Bem-vindo ao instalador $APP")
+	welcome=$(printf "$(gettext 'Bem-vindo ao instalador %s')" "$APP")
 	escolhaIdioma=$(gettext "Escolha o idioma")
 	cmsg_Usuario=$(gettext "Usuário")
 	cmsg_adduser1=$(gettext "Usuário não pode ser root! Novamente?")
@@ -10555,9 +10631,9 @@ sh_execcopia() {
 	INTERVALO=0.5
 	#   PORCENTO=0
 	DIR_DESTINO="$DESTINO/${ORIGEM##*/}"
-	MSG="Aguarde, instalando... if=$ORIGEM of=$DESTINO"
+	MSG="$(gettext 'Aguarde, instalando...') if=$ORIGEM of=$DESTINO"
 	#   MSG=$(eval echo "$MSG")
-	mensagem "Aguarde, computando arquivos para instalar"
+	mensagem "$(gettext 'Aguarde, computando arquivos para instalar')"
 	#   TOTAL=$(unsquashfs -ll "$LIVE_DIR" | awk '{n+=$3} END {print n}')
 	#   TOTAL=$((TOTAL/1024))
 	#  TOTALGB=$((TOTAL/1024))
@@ -10896,7 +10972,7 @@ sh_check_lock() {
 		local pid
 		pid=$(cat "$LOCKFILE")
 		if kill -0 "$pid" 2>/dev/null; then
-			die "O script já está em execução (PID: $pid)."
+			die "$(printf "$(gettext 'O script já está em execução (PID: %s).')" "$pid")"
 			exit 1
 		fi
 	fi
@@ -10923,10 +10999,10 @@ sh_checkUpdatePackages() {
 			# Testar só "existe internet" não garante que ESSE pacote está
 			# resolvível.
 			if xbps-query -R "${PackagesToUpdate[0]}" >/dev/null 2>&1; then
-				if conf "** UPDATE - ${APP} **" "É fortemente recomendado sincronizar e atualizar este utilitário antes da instalação. \n\n${AMARELO}Deseja proceder ?"; then
-					if sh_cmd_job_infobox "Aguarde alguns instantes, sincronizando e atualizando..." \
+				if conf "** UPDATE - ${APP} **" "$(gettext 'É fortemente recomendado sincronizar e atualizar este utilitário antes da instalação.') \n\n${AMARELO}$(gettext 'Deseja proceder ?')"; then
+					if sh_cmd_job_infobox "$(gettext 'Aguarde alguns instantes, sincronizando e atualizando...')" \
 						"xbps-install -Syuf --ignore-file-conflicts ${PackagesToUpdate[*]}"; then
-						sh_msg_job "Reiniciando o script pela primeira vez..."
+						sh_msg_job "$(gettext 'Reiniciando o script pela primeira vez...')"
 						touch "$TMP_FILE"
 						exec "$0" "$@"
 					else
@@ -10934,8 +11010,8 @@ sh_checkUpdatePackages() {
 						# encontrado, etc.) — não finge sucesso, avisa e segue
 						# com a versão atual em vez de reiniciar às cegas.
 						alerta "** UPDATE - ${APP} **" \
-							"${RED}A atualização falhou.${RST}" \
-							"\n${YELLOW}Prosseguindo com a versão atual do instalador (v${_VERSION_}).${RST}"
+							"${RED}$(gettext 'A atualização falhou.')${RST}" \
+							"\n${YELLOW}$(printf "$(gettext 'Prosseguindo com a versão atual do instalador (v%s).')" "${_VERSION_}")${RST}"
 					fi
 				fi
 			else
