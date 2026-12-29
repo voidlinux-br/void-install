@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: void-install\n"
-"POT-Creation-Date: 2026-12-03 17:27-0400\n"
-"PO-Revision-Date: 2026-12-03 17:27-0400\n"
+"POT-Creation-Date: 2026-12-29 17:52-0400\n"
+"PO-Revision-Date: 2026-12-29 17:52-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
@@ -18,3198 +18,3206 @@ msgstr ""
 msgid "tput"
 msgstr ""
 
-#: void-install:284
+#: void-install:285
 msgid "Interrompido! Saindo..."
 msgstr ""
 
-#: void-install:291
+#: void-install:292
 msgid "Removendo arquivos temporários"
 msgstr ""
 
-#: void-install:331 void-install:10459
+#: void-install:332 void-install:10505
 msgid "erro: você não pode realizar esta operação a menos que seja root."
 msgstr ""
 
-#: void-install:342 void-install:400 void-install:402
+#: void-install:343 void-install:401 void-install:403
 msgid "Erro: Nenhuma configuração de pacotes encontrada para a distro:"
 msgstr ""
 
-#: void-install:349 void-install:423 void-install:425
+#: void-install:350 void-install:424 void-install:426
 msgid "Preparando ambiente para"
 msgstr ""
 
-#: void-install:352 void-install:430 void-install:432
+#: void-install:353 void-install:431 void-install:433
 msgid "Erro Crítico:"
 msgstr ""
 
-#: void-install:352 void-install:430 void-install:432
+#: void-install:353 void-install:431 void-install:433
 msgid "A instalação dos pacotes básicos falhou."
 msgstr ""
 
-#: void-install:355 void-install:436
+#: void-install:356 void-install:437
 msgid "Sucesso:"
 msgstr ""
 
-#: void-install:355 void-install:436
+#: void-install:356 void-install:437
 msgid "Dependências instaladas."
 msgstr ""
 
-#: void-install:411 void-install:416
+#: void-install:412 void-install:417
 msgid "Instalar dependências base agora ?"
 msgstr ""
 
-#: void-install:442 void-install:444
+#: void-install:443 void-install:445
 msgid "Aviso:"
 msgstr ""
 
-#: void-install:442 void-install:444
+#: void-install:443 void-install:445
 msgid "Os comandos são indispensáveis. Saindo..."
 msgstr ""
 
-#: void-install:514
+#: void-install:515
 msgid "Últimas linhas registradas"
 msgstr ""
 
-#: void-install:645
+#: void-install:646
 msgid "Atualizando config sshd"
 msgstr ""
 
-#: void-install:709
+#: void-install:710
 msgid "Verificando por atualizações do script"
 msgstr ""
 
-#: void-install:717
+#: void-install:718
 msgid ""
 "Erro: nem curl nem wget estão instalados. Atualização não pode ser realizada."
 msgstr ""
 
-#: void-install:728
+#: void-install:729
 msgid "Nova versão encontrada. Atualizando o script..."
 msgstr ""
 
-#: void-install:731
+#: void-install:732
 msgid "Atualização concluída. Recarregando o script..."
 msgstr ""
 
-#: void-install:734
+#: void-install:735
 msgid "O script já está atualizado."
 msgstr ""
 
-#: void-install:1030
+#: void-install:1032
 msgid "Antes de continuar, redimensione o terminal"
 msgstr ""
 
-#: void-install:1031
+#: void-install:1033
 msgid "para que ele meça pelo menos 80 x 24 caracteres."
 msgstr ""
 
-#: void-install:1032
+#: void-install:1034
 msgid "Caso contrário, "
 msgstr ""
 
-#: void-install:1033
+#: void-install:1035
 msgid "você não poderá usar as ferramentas de partição de Disco."
 msgstr ""
 
-#: void-install:1037
+#: void-install:1039
 msgid "TERMINAL MUITO PEQUENO"
 msgstr ""
 
-#: void-install:1640
+#: void-install:1642
 msgid "Reboot"
 msgstr ""
 
-#: void-install:1641 void-install:10425 void-install:10471
+#: void-install:1643 void-install:10471 void-install:10517
 msgid "Sair"
 msgstr ""
 
-#: void-install:1642
+#: void-install:1644
 msgid "Desligar"
 msgstr ""
 
-#: void-install:1844 void-install:1863 void-install:1882
+#: void-install:1846 void-install:1865 void-install:1884
 msgid "Filesystem inválido para"
 msgstr ""
 
-#: void-install:1845 void-install:1864 void-install:1883
+#: void-install:1847 void-install:1866 void-install:1885
 msgid "Válidos:"
 msgstr ""
 
-#: void-install:1908
+#: void-install:1910
 msgid "MODO DE PARTICIONAMENTO"
 msgstr ""
 
-#: void-install:1910
+#: void-install:1912
 msgid "Como deseja particionar o disco?"
 msgstr ""
 
-#: void-install:1912
+#: void-install:1914
 msgid "Normal - Partições físicas tradicionais (root/boot/swap/home)"
 msgstr ""
 
-#: void-install:1913
+#: void-install:1915
 msgid "LVM - Usar gerenciador de volumes lógicos (sem criptografia)"
 msgstr ""
 
-#: void-install:1914
+#: void-install:1916
 msgid "FDE - Encriptar o disco (LUKS) com LVM"
 msgstr ""
 
-#: void-install:1925
+#: void-install:1927
 msgid "LVM"
 msgstr ""
 
-#: void-install:1926
+#: void-install:1928
 msgid "Deseja usar LVM (Logical Volume Manager) para este disco?"
 msgstr ""
 
-#: void-install:1927
+#: void-install:1929
 msgid ""
 "Se sim, /boot, swap e /home NÃO serão partições separadas: tudo ficará "
 "dentro do grupo de volumes, como volumes lógicos configurados a seguir."
 msgstr ""
 
-#: void-install:1938
+#: void-install:1940
 msgid "CRIPTOGRAFIA DE DISCO"
 msgstr ""
 
-#: void-install:1939
+#: void-install:1941
 msgid "Deseja criptografar este disco com LUKS (Full Disk Encryption)?"
 msgstr ""
 
-#: void-install:1940
+#: void-install:1942
 msgid ""
 "Se sim, /boot, swap e /home NÃO serão partições separadas: tudo ficará "
 "dentro do container criptografado, como volumes lógicos configurados a "
 "seguir."
 msgstr ""
 
-#: void-install:1961
+#: void-install:1963
 msgid "Configuração de Partições"
 msgstr ""
 
-#: void-install:1997 void-install:2029
+#: void-install:1999 void-install:2031
 msgid "Configure os percentuais desejados."
 msgstr ""
 
-#: void-install:1998
+#: void-install:2000
 msgid "Use o botao ajuda para informações."
 msgstr ""
 
-#: void-install:2030 void-install:2164
+#: void-install:2032 void-install:2166
 msgid "não pode ultrapassar"
 msgstr ""
 
-#: void-install:2031
+#: void-install:2033
 msgid "Você também pode utilizar menos de 100% do disco"
 msgstr ""
 
-#: void-install:2032
+#: void-install:2034
 msgid "Exemplos válidos:"
 msgstr ""
 
-#: void-install:2036 void-install:2037 void-install:2038
+#: void-install:2038 void-install:2039 void-install:2040
 msgid "Informe"
 msgstr ""
 
-#: void-install:2036 void-install:2037 void-install:2038
+#: void-install:2038 void-install:2039 void-install:2040
 msgid "como"
 msgstr ""
 
-#: void-install:2036 void-install:2037 void-install:2038
+#: void-install:2038 void-install:2039 void-install:2040
 msgid "para não criar partição"
 msgstr ""
 
-#: void-install:2036 void-install:2037
+#: void-install:2038 void-install:2039
 msgid "separada."
 msgstr ""
 
-#: void-install:2088
+#: void-install:2090
 msgid "Valor inválido para ROOT."
 msgstr ""
 
-#: void-install:2089 void-install:2130
+#: void-install:2091 void-install:2132
 msgid "ROOT deve estar entre 1 e 100."
 msgstr ""
 
-#: void-install:2099
+#: void-install:2101
 msgid "Valor inválido para BOOT."
 msgstr ""
 
-#: void-install:2100 void-install:2138
+#: void-install:2102 void-install:2140
 msgid "BOOT deve estar entre 0 e 99."
 msgstr ""
 
-#: void-install:2110
+#: void-install:2112
 msgid "Valor inválido para HOME."
 msgstr ""
 
-#: void-install:2111 void-install:2146
+#: void-install:2113 void-install:2148
 msgid "HOME deve estar entre 0 e 99."
 msgstr ""
 
-#: void-install:2120
+#: void-install:2122
 msgid "Valor inválido para SWAP."
 msgstr ""
 
-#: void-install:2121 void-install:2154
+#: void-install:2123 void-install:2156
 msgid "SWAP deve estar entre 0 e 99."
 msgstr ""
 
-#: void-install:2165
+#: void-install:2167
 msgid "Valor atual:"
 msgstr ""
 
-#: void-install:2190
+#: void-install:2192
 msgid ""
 "ficaria pequeno demais neste disco: ele começa depois da partição EFI (512 "
 "MiB)."
 msgstr ""
 
-#: void-install:2191
+#: void-install:2193
 msgid "Use pelo menos"
 msgstr ""
 
-#: void-install:2191 void-install:10484
+#: void-install:2193 void-install:10530
 msgid "para"
 msgstr ""
 
-#: void-install:2214
+#: void-install:2216
 msgid "Deseja prosseguir ou revisar com o particionamento ?"
 msgstr ""
 
-#: void-install:2401
+#: void-install:2403
 msgid "✗ Particionamento e formatação automatica cancelado pelo usuário"
 msgstr ""
 
-#: void-install:2943
+#: void-install:2966
 msgid "Removendo arquivos"
 msgstr ""
 
-#: void-install:2949 void-install:2988
+#: void-install:2978 void-install:3014
 msgid "Removendo link do instalador"
 msgstr ""
 
-#: void-install:2962
+#: void-install:2988
 msgid "Removendo autoexec do instalador do .bash_profile"
 msgstr ""
 
-#: void-install:2982
+#: void-install:3008
 msgid "Copiando skel para root"
 msgstr ""
 
-#: void-install:3005
+#: void-install:3028
 msgid "Atualizando sudoers"
 msgstr ""
 
-#: void-install:3165 void-install:3177
+#: void-install:3188 void-install:3200
 msgid "Desativando serviço"
 msgstr ""
 
-#: void-install:3427
+#: void-install:3450
 msgid "Reabrindo container LUKS"
 msgstr ""
 
-#: void-install:3523 void-install:3524
+#: void-install:3546 void-install:3547
 msgid "Instalando META Pacote"
 msgstr ""
 
-#: void-install:3534 void-install:3550 void-install:3559 void-install:3568
-#: void-install:3577 void-install:3586 void-install:3596 void-install:3608
-#: void-install:3617 void-install:3636 void-install:3645 void-install:3654
-#: void-install:3663 void-install:3672 void-install:3681 void-install:3690
-#: void-install:3699 void-install:3708 void-install:3717 void-install:8106
-#: void-install:10416
+#: void-install:3557 void-install:3573 void-install:3582 void-install:3591
+#: void-install:3600 void-install:3609 void-install:3619 void-install:3631
+#: void-install:3640 void-install:3659 void-install:3668 void-install:3677
+#: void-install:3686 void-install:3695 void-install:3704 void-install:3713
+#: void-install:3722 void-install:3731 void-install:3740 void-install:3749
+#: void-install:8152 void-install:10462
 msgid "Instalando"
 msgstr ""
 
-#: void-install:3754 void-install:3824 void-install:3877
+#: void-install:3786 void-install:3856 void-install:3909
 msgid "Aguarde... coletando informações"
 msgstr ""
 
-#: void-install:3824 void-install:8448
+#: void-install:3856 void-install:8494
 msgid "=== DISCO/PARTIÇÃO ==="
 msgstr ""
 
-#: void-install:3877 void-install:9662
+#: void-install:3909 void-install:9708
 msgid "=== PARTIÇÃO ==="
 msgstr ""
 
-#: void-install:3944
+#: void-install:3976
 msgid "Necessário escolher um dispositivo para TESTAR"
 msgstr ""
 
-#: void-install:3946
+#: void-install:3978
 msgid "Dispositivo inválido"
 msgstr ""
 
-#: void-install:3949
+#: void-install:3981
 msgid "Deseja escolher agora?"
 msgstr ""
 
-#: void-install:3960
+#: void-install:3992
 msgid "Testando saude do disco"
 msgstr ""
 
-#: void-install:3987
+#: void-install:4019
 msgid "Disco"
 msgstr ""
 
-#: void-install:3988
+#: void-install:4020
 msgid "Modelo"
 msgstr ""
 
-#: void-install:3988
+#: void-install:4020
 msgid "Desconhecido"
 msgstr ""
 
-#: void-install:3990
+#: void-install:4022
 msgid "Tamanho"
 msgstr ""
 
-#: void-install:4007 void-install:4012 void-install:4017 void-install:4021
-#: void-install:8843 void-install:8846
+#: void-install:4039 void-install:4044 void-install:4049 void-install:4053
+#: void-install:8889 void-install:8892
 msgid "Tabela"
 msgstr ""
 
-#: void-install:4007
+#: void-install:4039
 msgid "lsblk não detectou"
 msgstr ""
 
-#: void-install:4008
+#: void-install:4040
 msgid "Aviso"
 msgstr ""
 
-#: void-install:4008
+#: void-install:4040
 msgid "libblkid falhou ao detectar GPT; usado fallback via fdisk."
 msgstr ""
 
-#: void-install:4017
+#: void-install:4049
 msgid "Não detectada (disco sem partições?)"
 msgstr ""
 
-#: void-install:4050 void-install:4052
+#: void-install:4082 void-install:4084
 msgid "GPT Primária"
 msgstr ""
 
-#: void-install:4052 void-install:4061 void-install:4072 void-install:4095
-#: void-install:4114
+#: void-install:4084 void-install:4093 void-install:4104 void-install:4127
+#: void-install:4146
 msgid "FALHOU"
 msgstr ""
 
-#: void-install:4070 void-install:4072
+#: void-install:4102 void-install:4104
 msgid "Assinatura MBR"
 msgstr ""
 
-#: void-install:4090
+#: void-install:4122
 msgid "Sem assinatura detectada"
 msgstr ""
 
-#: void-install:4093 void-install:4112
+#: void-install:4125 void-install:4144
 msgid "Sem permissão para verificar (ambiente restrito?)"
 msgstr ""
 
-#: void-install:4109 void-install:4112 void-install:4114
+#: void-install:4141 void-install:4144 void-install:4146
 msgid "consulta"
 msgstr ""
 
-#: void-install:4138
+#: void-install:4170
 msgid "Indisponível (USB pode exigir -d sat)"
 msgstr ""
 
-#: void-install:4192
+#: void-install:4224
 msgid "limite"
 msgstr ""
 
-#: void-install:4208
+#: void-install:4240
 msgid "Setores realocados"
 msgstr ""
 
-#: void-install:4209
+#: void-install:4241
 msgid "Erros não corrigidos"
 msgstr ""
 
-#: void-install:4210
+#: void-install:4242
 msgid "Setores pendentes"
 msgstr ""
 
-#: void-install:4211
+#: void-install:4243
 msgid "Setores incorrig. offline"
 msgstr ""
 
-#: void-install:4235
+#: void-install:4267
 msgid "Não instalado"
 msgstr ""
 
-#: void-install:4248
+#: void-install:4280
 msgid "Erros recentes:"
 msgstr ""
 
-#: void-install:4263 void-install:4264 void-install:4265
+#: void-install:4295 void-install:4296 void-install:4297
 msgid "ESTRUTURA"
 msgstr ""
 
-#: void-install:4264 void-install:4269
+#: void-install:4296 void-install:4301
 msgid "AVISOS ENCONTRADOS"
 msgstr ""
 
-#: void-install:4265 void-install:4270
+#: void-install:4297 void-install:4302
 msgid "POSSÍVEIS DEFEITOS"
 msgstr ""
 
-#: void-install:4268 void-install:4269 void-install:4270
+#: void-install:4300 void-install:4301 void-install:4302
 msgid "HARDWARE"
 msgstr ""
 
-#: void-install:4283
+#: void-install:4315
 msgid "Disco com sinais de desgaste"
 msgstr ""
 
-#: void-install:4284
+#: void-install:4316
 msgid "O disco ainda funciona, mas faça backup com frequência."
 msgstr ""
 
-#: void-install:4294
+#: void-install:4326
 msgid "DISCO COM DEFEITO"
 msgstr ""
 
-#: void-install:4295
+#: void-install:4327
 msgid ""
 "Este disco está falhando. Instalar nele vai causar erros, travamentos e "
 "perda de dados."
 msgstr ""
 
-#: void-install:4295
+#: void-install:4327
 msgid "Isso é defeito do disco, não do VoidBR. Troque o disco."
 msgstr ""
 
-#: void-install:4295
+#: void-install:4327
 msgid "Para instalar mesmo assim, digite"
 msgstr ""
 
-#: void-install:4307
+#: void-install:4339
 msgid "Diagnóstico do Disco"
 msgstr ""
 
-#: void-install:4323
+#: void-install:4355
 msgid "disco"
 msgstr ""
 
-#: void-install:4323
+#: void-install:4355
 msgid "instalado com estado de hardware"
 msgstr ""
 
-#: void-install:4323
+#: void-install:4355
 msgid "1=desgaste, 2=defeito"
 msgstr ""
 
-#: void-install:4324
+#: void-install:4356
 msgid "o usuário foi avisado e confirmou com SEI DO RISCO"
 msgstr ""
 
-#: void-install:4335
+#: void-install:4367
 msgid "Uma instalação customizada irá instalar pacotes extras e também"
 msgstr ""
 
-#: void-install:4336
+#: void-install:4368
 msgid ""
 "fazer diversas configurações, evitando faze-las manualmente posteriormente."
 msgstr ""
 
-#: void-install:4337
+#: void-install:4369
 msgid "Customizar a instalação?"
 msgstr ""
 
-#: void-install:4377
+#: void-install:4409
 msgid "Sem conexão com a internet no momento."
 msgstr ""
 
-#: void-install:4378
+#: void-install:4410
 msgid "Somente a instalação local (via ISO) será possível."
 msgstr ""
 
-#: void-install:4419
+#: void-install:4451
 msgid ""
 "Sem conexão com a internet. Escolha \"local\" ou configure a rede primeiro."
 msgstr ""
 
-#: void-install:4427
+#: void-install:4459
 msgid ""
 "Aparentemente, o VOID Linux NÃO está sendo usado como host.\\nEscolha "
 "network ou ISO"
 msgstr ""
 
-#: void-install:4561 void-install:4632 void-install:6696
+#: void-install:4593 void-install:4664 void-install:6737
 msgid ""
 "Instalação escolhida foi via local/ISO, não é necessário alterar nada aqui."
 msgstr ""
 
-#: void-install:4567 void-install:6702
+#: void-install:4599 void-install:6743
 msgid "A instalação escolhida não necessita alterar nada aqui."
 msgstr ""
 
-#: void-install:4681
+#: void-install:4713
 msgid "GRand Unified Bootloader 2 (recomendado)"
 msgstr ""
 
-#: void-install:4682
+#: void-install:4714
 msgid "Modern, secure, portable, multiprotocol bootloader and boot manager"
 msgstr ""
 
-#: void-install:4897
+#: void-install:4929
 msgid "Selecionar locale"
 msgstr ""
 
-#: void-install:4899
+#: void-install:4931
 msgid "Escolha seu locale"
 msgstr ""
 
-#: void-install:4968
+#: void-install:5000
 msgid "=== FUSO HORÁRIO ==="
 msgstr ""
 
-#: void-install:5081
+#: void-install:5113
 msgid "ERRO DESCONHECIDO: void-testmirror não retornou resultado"
 msgstr ""
 
-#: void-install:5086
+#: void-install:5118
 #, sh-format
 msgid "void-testmirror não foi localizado no $PATH"
 msgstr ""
 
-#: void-install:5087
+#: void-install:5119
 msgid "void-testmirror não foi localizado em"
 msgstr ""
 
-#: void-install:5101
+#: void-install:5133
 msgid "Aparentemente, o VOID Linux está sendo usado como host."
 msgstr ""
 
-#: void-install:5106
+#: void-install:5138
 msgid "Você também deseja definir/alterar o espelho do host para o escolhido?"
 msgstr ""
 
-#: void-install:5134
+#: void-install:5166
 msgid "O mirror %s parece estar offline"
 msgstr ""
 
-#: void-install:5135
+#: void-install:5167
 msgid "Deseja escolher outro mirror ?"
 msgstr ""
 
-#: void-install:5145
+#: void-install:5177
 msgid "não disponível"
 msgstr ""
 
-#: void-install:5148
+#: void-install:5180
 msgid "mais avançado"
 msgstr ""
 
-#: void-install:5159
+#: void-install:5191
 msgid "Layout exigido"
 msgstr ""
 
-#: void-install:5162
+#: void-install:5194
 msgid "será executado no disco"
 msgstr ""
 
-#: void-install:5163
+#: void-install:5195
 msgid "Sistema iniciado em modo:"
 msgstr ""
 
-#: void-install:5164
+#: void-install:5196
 msgid "Crie as partições NESTA ORDEM (tabela GPT):"
 msgstr ""
 
-#: void-install:5165 void-install:5166
+#: void-install:5197 void-install:5198
 msgid "tipo"
 msgstr ""
 
-#: void-install:5165
+#: void-install:5197
 msgid "(sem formatar)"
 msgstr ""
 
-#: void-install:5167
+#: void-install:5199
 msgid "(opcionais)"
 msgstr ""
 
-#: void-install:5168 void-install:8782
+#: void-install:5200 void-install:8828
 msgid "raiz"
 msgstr ""
 
-#: void-install:5168
+#: void-install:5200
 msgid "obrigatória"
 msgstr ""
 
-#: void-install:5169
+#: void-install:5201
 msgid ""
 "Esse é o mesmo layout do particionamento automático e funciona em BIOS e "
 "UEFI."
 msgstr ""
 
-#: void-install:5170
+#: void-install:5202
 msgid "Tabela MBR (dos) só é aceita em modo BIOS, sem as partições 1 e 2."
 msgstr ""
 
-#: void-install:5171 void-install:8495
+#: void-install:5203 void-install:8541
 msgid "AVISO:"
 msgstr ""
 
-#: void-install:5171
+#: void-install:5203
 msgid "/usr não é suportado como partição separada."
 msgstr ""
 
-#: void-install:5224
+#: void-install:5256
 msgid "Recomendado"
 msgstr ""
 
-#: void-install:5225
+#: void-install:5257
 msgid "Particionamento e formatação automatica"
 msgstr ""
 
-#: void-install:5226
+#: void-install:5258
 msgid "Não disponível"
 msgstr ""
 
-#: void-install:5227
+#: void-install:5259
 msgid "Simples de usar"
 msgstr ""
 
-#: void-install:5228
+#: void-install:5260
 msgid "Programa baseado em curses para particionar dispositivos de bloco"
 msgstr ""
 
-#: void-install:5229
+#: void-install:5261
 msgid "Tradicional e poderoso"
 msgstr ""
 
-#: void-install:5230
+#: void-install:5262
 msgid "Manipulador de tabela de particoes para Linux"
 msgstr ""
 
-#: void-install:5231
+#: void-install:5263
 msgid "Modernoo para GPT"
 msgstr ""
 
-#: void-install:5232
+#: void-install:5264
 msgid "Ferramenta em modo texto para particionamento GPT"
 msgstr ""
 
-#: void-install:5233
+#: void-install:5265
 msgid "Avancado e flexivel"
 msgstr ""
 
-#: void-install:5234
+#: void-install:5266
 msgid "Editor de particoes GNU para criar e gerenciar particoes"
 msgstr ""
 
-#: void-install:5251
+#: void-install:5283
 msgid "Selecione o software para particionamento"
 msgstr ""
 
-#: void-install:5409 void-install:9046
+#: void-install:5441 void-install:9092
 msgid "Particionamento"
 msgstr ""
 
-#: void-install:5483
+#: void-install:5515
 msgid "O disco selecionado parece estar vazio ou sem partições configuradas."
 msgstr ""
 
-#: void-install:5484
+#: void-install:5516
 msgid "Para continuar a instalação, é necessário criar as partições."
 msgstr ""
 
-#: void-install:5485
+#: void-install:5517
 msgid "Deseja abrir as ferramentas de particionamento agora?"
 msgstr ""
 
-#: void-install:5529
+#: void-install:5561
 msgid "Detectar outro OS(s) instalado ?"
 msgstr ""
 
-#: void-install:5541
+#: void-install:5573
 msgid "Resumo de Boot e Particionamento"
 msgstr ""
 
-#: void-install:5543
+#: void-install:5575
 msgid "EFI / UEFI"
 msgstr ""
 
-#: void-install:5544
+#: void-install:5576
 msgid "Sistema moderno de boot que substituiu o BIOS antigo."
 msgstr ""
 
-#: void-install:5545
+#: void-install:5577
 msgid "Suporta discos grandes, Secure Boot e inicialização rápida."
 msgstr ""
 
-#: void-install:5546
+#: void-install:5578
 msgid "Usado normalmente com tabela GPT."
 msgstr ""
 
-#: void-install:5548
+#: void-install:5580
 msgid "GPT_BIOS"
 msgstr ""
 
-#: void-install:5549
+#: void-install:5581
 msgid "Pequena partição especial usada quando o disco é GPT"
 msgstr ""
 
-#: void-install:5550
+#: void-install:5582
 msgid "mas o boot ainda utiliza BIOS legado."
 msgstr ""
 
-#: void-install:5551
+#: void-install:5583
 msgid "Necessária para o BOOTLOADER em modo BIOS + GPT."
 msgstr ""
 
-#: void-install:5553
+#: void-install:5585
 msgid "MBR"
 msgstr ""
 
-#: void-install:5554
+#: void-install:5586
 msgid "Método antigo de particionamento e boot."
 msgstr ""
 
-#: void-install:5555
+#: void-install:5587
 msgid "Limite de até 2 TB."
 msgstr ""
 
-#: void-install:5556
+#: void-install:5588
 msgid "Suporta até 4 partições primárias"
 msgstr ""
 
-#: void-install:5557
+#: void-install:5589
 msgid "(ou 3 primárias + 1 estendida com várias lógicas)."
 msgstr ""
 
-#: void-install:5559
+#: void-install:5591
 msgid "GPT"
 msgstr ""
 
-#: void-install:5560
+#: void-install:5592
 msgid "Tabela de particionamento moderna usada com UEFI."
 msgstr ""
 
-#: void-install:5561
+#: void-install:5593
 msgid "Suporta discos enormes e normalmente até 128 partições"
 msgstr ""
 
-#: void-install:5562
+#: void-install:5594
 msgid "sem necessidade de partição estendida."
 msgstr ""
 
-#: void-install:5564
+#: void-install:5596
 msgid "Importante"
 msgstr ""
 
-#: void-install:5565
+#: void-install:5597
 msgid "Se a ISO foi iniciada em modo UEFI, o BOOTLOADER poderá"
 msgstr ""
 
-#: void-install:5566
+#: void-install:5598
 msgid "ser instalado em modo UEFI utilizando EFI + GPT."
 msgstr ""
 
-#: void-install:5568
+#: void-install:5600
 msgid "Se a ISO foi iniciada em modo BIOS/Legacy, utilize"
 msgstr ""
 
-#: void-install:5569
+#: void-install:5601
 msgid "GPT_BIOS com GPT ou utilize MBR."
 msgstr ""
 
-#: void-install:5600
+#: void-install:5632
 msgid "=== TABELA DE PARTIÇÕES ==="
 msgstr ""
 
-#: void-install:5606
+#: void-install:5638
 msgid "Ajuda"
 msgstr ""
 
-#: void-install:5639 void-install:5655 void-install:8412 void-install:8428
-#: void-install:8567
+#: void-install:5671 void-install:5687 void-install:8458 void-install:8474
+#: void-install:8613
 msgid "ERRO:"
 msgstr ""
 
-#: void-install:5639
+#: void-install:5671
 msgid "o device: '%s' está ativo como swap (zram). Desativar?"
 msgstr ""
 
-#: void-install:5644
+#: void-install:5676
 msgid "falha ao desativar zram:"
 msgstr ""
 
-#: void-install:5655
+#: void-install:5687
 msgid "o device: '%s' tem partições montadas! Desmontar?"
 msgstr ""
 
-#: void-install:5663
+#: void-install:5695
 msgid "falha ao desmontar"
 msgstr ""
 
-#: void-install:5671
+#: void-install:5703
 msgid "falha ao desativar swap:"
 msgstr ""
 
-#: void-install:5707
+#: void-install:5739
 msgid "=== EXTRA ==="
 msgstr ""
 
-#: void-install:5749
+#: void-install:5781
 msgid "=== USUÁRIO ==="
 msgstr ""
 
-#: void-install:5839
+#: void-install:5871
 msgid "usar:"
 msgstr ""
 
-#: void-install:5840
+#: void-install:5872
 msgid "operação"
 msgstr ""
 
-#: void-install:5860
+#: void-install:5892
 msgid "variáveis de ambiente"
 msgstr ""
 
-#: void-install:5869
+#: void-install:5901
 msgid "Loading configuration file"
 msgstr ""
 
-#: void-install:5884
+#: void-install:5916
 msgid "Analisando o arquivo de configuração"
 msgstr ""
 
-#: void-install:5934
+#: void-install:5966
 msgid ""
 "Instalação escolhida foi via local/ISO, não é necessário alterar nada aqui.\n"
 "       \\nCaso queira escolher uma WM, então troque a Fonte para Network ou "
 "NetworkFull"
 msgstr ""
 
-#: void-install:5943
+#: void-install:5975
 msgid "Minimal"
 msgstr ""
 
-#: void-install:6208
+#: void-install:6249
 msgid "Concluir"
 msgstr ""
 
-#: void-install:6210
+#: void-install:6251
 msgid "Navegadores"
 msgstr ""
 
-#: void-install:6212
+#: void-install:6253
 msgid ""
 "Navegador que bloqueia anúncios e rastreadores por padrão (versão binária)"
 msgstr ""
 
-#: void-install:6213
+#: void-install:6254
 msgid "Navegador de código aberto do Google, mais seguro, rápido e estável"
 msgstr ""
 
-#: void-install:6214
+#: void-install:6255
 msgid "O navegador popular do Google (canal estável)"
 msgstr ""
 
-#: void-install:6215
+#: void-install:6256
 msgid "Navegador da Microsoft, de visual simples, mais rápido e seguro"
 msgstr ""
 
-#: void-install:6216
+#: void-install:6257
 msgid "Navegador rápido, seguro e fácil de usar"
 msgstr ""
 
-#: void-install:6217
+#: void-install:6258
 msgid "Navegador focado no teclado, com interface mínima"
 msgstr ""
 
-#: void-install:6218
-msgid "Navegador avançado, feito para usuários exigentes"
+#: void-install:6259
+msgid "An advanced browser made with the power user in mind (binary release)"
 msgstr ""
 
-#: void-install:6221
+#: void-install:6262
 msgid "Escritório"
 msgstr ""
 
-#: void-install:6223
+#: void-install:6264
 msgid "Suíte de escritório (texto, planilha e apresentação)"
 msgstr ""
 
-#: void-install:6224
+#: void-install:6265
 msgid "Suíte de escritório com editores de texto, planilha e apresentação"
 msgstr ""
 
-#: void-install:6227
+#: void-install:6268
 msgid "Editores"
 msgstr ""
 
-#: void-install:6229
+#: void-install:6270
 msgid ""
 "Visual Studio Code (vscode): editor para criar e depurar aplicações (binário "
 "oficial)"
 msgstr ""
 
-#: void-install:6230
+#: void-install:6271
 msgid "Editor de texto simples do Xfce, baseado no Leafpad"
 msgstr ""
 
-#: void-install:6232
+#: void-install:6273
 msgid "Editor de texto moderno e intuitivo para o terminal"
 msgstr ""
 
-#: void-install:6233
+#: void-install:6274
 msgid "Editor Vim (clone do vi)"
 msgstr ""
 
-#: void-install:6234
+#: void-install:6275
 msgid ""
 "Fork do Vim que melhora a experiência de uso, os plugins e as interfaces"
 msgstr ""
 
-#: void-install:6236
+#: void-install:6277
 msgid "Desenvolvimento"
 msgstr ""
 
-#: void-install:6237
+#: void-install:6278
 msgid "Compilador Harbour (linguagem xBase)"
 msgstr ""
 
-#: void-install:6238
+#: void-install:6279
 msgid "Agente de programação de código aberto"
 msgstr ""
 
-#: void-install:6239
+#: void-install:6280
 msgid "Emulador de DOS"
 msgstr ""
 
-#: void-install:6240
+#: void-install:6281
 msgid "Utilitários para trabalhar com o XBPS"
 msgstr ""
 
-#: void-install:6242
+#: void-install:6283
 msgid "Multimídia e imagens"
 msgstr ""
 
-#: void-install:6244
+#: void-install:6285
 msgid "Reprodutor de vídeo baseado no MPlayer/mplayer2"
 msgstr ""
 
-#: void-install:6245
+#: void-install:6286
 msgid "Interface GTK simples para o mpv"
 msgstr ""
 
-#: void-install:6246
+#: void-install:6287
 msgid "Reprodutor multimídia multiplataforma"
 msgstr ""
 
-#: void-install:6247
+#: void-install:6288
 msgid "Visualizador de imagens rápido e fácil de usar, do KDE"
 msgstr ""
 
-#: void-install:6248
+#: void-install:6289
 msgid "Visualizador de imagens do GNOME (Eye of GNOME)"
 msgstr ""
 
-#: void-install:6251
+#: void-install:6292
 msgid "Acesso remoto"
 msgstr ""
 
-#: void-install:6253
+#: void-install:6294
 msgid "Acesso remoto rápido à área de trabalho"
 msgstr ""
 
-#: void-install:6254
+#: void-install:6295
 msgid ""
 "Acesso remoto à área de trabalho, escrito em Rust; funciona sem configurar "
 "nada"
 msgstr ""
 
-#: void-install:6256
+#: void-install:6297
 msgid "VPN fácil e segura baseada em WireGuard, com login único (SSO) e 2FA"
 msgstr ""
 
-#: void-install:6257
+#: void-install:6298
 msgid "Compartilhamento instantâneo do terminal"
 msgstr ""
 
-#: void-install:6259
+#: void-install:6300
 msgid "Impressão"
 msgstr ""
 
-#: void-install:6261
+#: void-install:6302
 msgid "Sistema de impressão do Linux (CUPS)"
 msgstr ""
 
-#: void-install:6262
+#: void-install:6303
 msgid "Impressora virtual que gera PDF, para o CUPS"
 msgstr ""
 
-#: void-install:6263
-msgid "Suporte do CUPS a impressoras Bluetooth"
-msgstr ""
-
-#: void-install:6264
-msgid ""
-"Suporte do CUPS a impressoras compartilhadas por SMB (pacote de transição)"
-msgstr ""
-
-#: void-install:6265
-msgid "Driver CUPS para impressoras SPL (Samsung e várias Xerox)"
-msgstr ""
-
-#: void-install:6266
-msgid "Driver unificado para impressoras e scanners Samsung"
-msgstr ""
-
-#: void-install:6267
-msgid "Configuração de impressoras do CUPS, com ícone de status"
-msgstr ""
-
-#: void-install:6270
-msgid "Rede e servidores"
-msgstr ""
-
-#: void-install:6272
-msgid "Metapacote com utilitários essenciais de rede e monitoramento"
-msgstr ""
-
-#: void-install:6274
-msgid "Servidor de arquivos, impressão e login SMB/CIFS (Samba)"
-msgstr ""
-
-#: void-install:6275
-msgid "Conjunto de ferramentas do protocolo de gerenciamento de rede SNMP"
-msgstr ""
-
-#: void-install:6276
-msgid "Descoberta de serviços na rede local (mDNS/DNS-SD)"
-msgstr ""
-
-#: void-install:6277
-msgid "Interface gráfica para ver os serviços descobertos pelo avahi"
-msgstr ""
-
-#: void-install:6279
-msgid "Laboratório (Epoptes)"
-msgstr ""
-
-#: void-install:6281
-msgid "Gerenciamento e monitoramento de laboratório de informática (servidor)"
-msgstr ""
-
-#: void-install:6283
-msgid "Gerenciamento e monitoramento de laboratório de informática (cliente)"
-msgstr ""
-
-#: void-install:6285
-msgid "Containers"
-msgstr ""
-
-#: void-install:6286
-msgid "Plataforma de contêineres Docker"
-msgstr ""
-
-#: void-install:6287
-msgid "Gerenciador simples de contêineres e imagens"
-msgstr ""
-
-#: void-install:6288
-msgid "Use qualquer distribuição Linux dentro do seu terminal"
-msgstr ""
-
-#: void-install:6290
-msgid "Backup e snapshots"
-msgstr ""
-
-#: void-install:6291
-msgid "Ferramenta de restauração do sistema"
-msgstr ""
-
-#: void-install:6292
-msgid "Snapshots btrfs+snapper automáticos no xbps (hooks pre/post)"
-msgstr ""
-
-#: void-install:6294
-msgid "Compactadores"
-msgstr ""
-
-#: void-install:6295
-msgid "Cria e atualiza arquivos ZIP compatíveis com o pkzip"
-msgstr ""
-
-#: void-install:6296
-msgid "Compactador de dados livre e de alta qualidade"
-msgstr ""
-
-#: void-install:6297
-msgid "Versão de linha de comando do 7zip (pacote de transição)"
-msgstr ""
-
-#: void-install:6298
-msgid "Compactador com alta taxa de compressão, com suporte a RAR"
-msgstr ""
-
-#: void-install:6300
-msgid "Sistema e utilitários"
-msgstr ""
-
-#: void-install:6301
-msgid "Visualizador interativo de processos"
-msgstr ""
-
-#: void-install:6302
-msgid "Script completo de informações do sistema"
-msgstr ""
-
-#: void-install:6303
-msgid "Informações do sistema, escrito em POSIX sh"
-msgstr ""
-
 #: void-install:6304
-msgid "Uso do espaço em disco com gráficos e cores"
+msgid "Suporte do CUPS a impressoras Bluetooth"
 msgstr ""
 
 #: void-install:6305
 msgid ""
-"Distribui as interrupções entre os processadores, para economia e desempenho"
+"Suporte do CUPS a impressoras compartilhadas por SMB (pacote de transição)"
 msgstr ""
 
 #: void-install:6306
+msgid "Driver CUPS para impressoras SPL (Samsung e várias Xerox)"
+msgstr ""
+
+#: void-install:6307
+msgid "Driver unificado para impressoras e scanners Samsung"
+msgstr ""
+
+#: void-install:6308
+msgid "Configuração de impressoras do CUPS, com ícone de status"
+msgstr ""
+
+#: void-install:6311
+msgid "Rede e servidores"
+msgstr ""
+
+#: void-install:6313
+msgid "Metapacote com utilitários essenciais de rede e monitoramento"
+msgstr ""
+
+#: void-install:6315
+msgid "Servidor de arquivos, impressão e login SMB/CIFS (Samba)"
+msgstr ""
+
+#: void-install:6316
+msgid "Conjunto de ferramentas do protocolo de gerenciamento de rede SNMP"
+msgstr ""
+
+#: void-install:6317
+msgid "Descoberta de serviços na rede local (mDNS/DNS-SD)"
+msgstr ""
+
+#: void-install:6318
+msgid "Interface gráfica para ver os serviços descobertos pelo avahi"
+msgstr ""
+
+#: void-install:6320
+msgid "Laboratório (Epoptes)"
+msgstr ""
+
+#: void-install:6322
+msgid "Gerenciamento e monitoramento de laboratório de informática (servidor)"
+msgstr ""
+
+#: void-install:6324
+msgid "Gerenciamento e monitoramento de laboratório de informática (cliente)"
+msgstr ""
+
+#: void-install:6326
+msgid "Containers"
+msgstr ""
+
+#: void-install:6327
+msgid "Plataforma de contêineres Docker"
+msgstr ""
+
+#: void-install:6328
+msgid "Gerenciador simples de contêineres e imagens"
+msgstr ""
+
+#: void-install:6329
+msgid "Use qualquer distribuição Linux dentro do seu terminal"
+msgstr ""
+
+#: void-install:6331
+msgid "Backup e snapshots"
+msgstr ""
+
+#: void-install:6332
+msgid "Ferramenta de restauração do sistema"
+msgstr ""
+
+#: void-install:6333
+msgid "Snapshots btrfs+snapper automáticos no xbps (hooks pre/post)"
+msgstr ""
+
+#: void-install:6335
+msgid "Compactadores"
+msgstr ""
+
+#: void-install:6336
+msgid "Cria e atualiza arquivos ZIP compatíveis com o pkzip"
+msgstr ""
+
+#: void-install:6337
+msgid "Compactador de dados livre e de alta qualidade"
+msgstr ""
+
+#: void-install:6338
+msgid "Versão de linha de comando do 7zip (pacote de transição)"
+msgstr ""
+
+#: void-install:6339
+msgid "Compactador com alta taxa de compressão, com suporte a RAR"
+msgstr ""
+
+#: void-install:6341
+msgid "Sistema e utilitários"
+msgstr ""
+
+#: void-install:6342
+msgid "Visualizador interativo de processos"
+msgstr ""
+
+#: void-install:6343
+msgid "Script completo de informações do sistema"
+msgstr ""
+
+#: void-install:6344
+msgid "Informações do sistema, escrito em POSIX sh"
+msgstr ""
+
+#: void-install:6345
+msgid "Uso do espaço em disco com gráficos e cores"
+msgstr ""
+
+#: void-install:6346
+msgid ""
+"Distribui as interrupções entre os processadores, para economia e desempenho"
+msgstr ""
+
+#: void-install:6347
 msgid ""
 "Informações dos dispositivos ACPI (bateria, sensores térmicos e energia)"
 msgstr ""
 
-#: void-install:6307
+#: void-install:6348
 msgid "Serviço ACPI (acpid) com suporte a Netlink"
 msgstr ""
 
-#: void-install:6309
+#: void-install:6350
 msgid "Editor de partições do GNOME"
 msgstr ""
 
-#: void-install:6310
+#: void-install:6351
 msgid "Gerenciador de arquivos Thunar"
 msgstr ""
 
-#: void-install:6311
+#: void-install:6352
 msgid "Cria e extrai arquivos compactados no Thunar"
 msgstr ""
 
-#: void-install:6312
+#: void-install:6353
 msgid "Editor avançado de menus"
 msgstr ""
 
-#: void-install:6313
+#: void-install:6354
 msgid "Atualiza os dados pessoais do usuário"
 msgstr ""
 
-#: void-install:6314
+#: void-install:6355
 msgid "Instalador de itens do OpenCollaborationServices (links ocs://)"
 msgstr ""
 
-#: void-install:6315
+#: void-install:6356
 msgid "Terminal com visual dos antigos monitores de tubo"
 msgstr ""
 
-#: void-install:6318
+#: void-install:6359
 msgid "Igreja"
 msgstr ""
 
-#: void-install:6320
+#: void-install:6361
 msgid "LouvorJA - PIANO - aplicativo desktop para gerenciamento de culto"
 msgstr ""
 
-#: void-install:6321
+#: void-install:6362
 msgid "Configuração padrão (skel) do VoidBR para o LouvorJA-Piano"
 msgstr ""
 
-#: void-install:6342
+#: void-install:6383
 msgid "marcado"
 msgstr ""
 
-#: void-install:6344
+#: void-install:6385
 msgid "marcados"
 msgstr ""
 
-#: void-install:6349
+#: void-install:6390
 msgid "Aceitar os pacotes marcados"
 msgstr ""
 
-#: void-install:6360 void-install:6390
+#: void-install:6401 void-install:6431
 msgid "Pacotes Extras"
 msgstr ""
 
-#: void-install:6364
+#: void-install:6405
 msgid "Abrir"
 msgstr ""
 
-#: void-install:6447
+#: void-install:6488
 msgid "REDE"
 msgstr ""
 
-#: void-install:6477
+#: void-install:6518
 msgid "Placas de rede detectadas"
 msgstr ""
 
-#: void-install:6477
+#: void-install:6518
 msgid "Escolha a placa a configurar"
 msgstr ""
 
-#: void-install:6477
+#: void-install:6518
 msgid "Se cancelar, a rede fica em DHCP (automático)."
 msgstr ""
 
-#: void-install:6489
+#: void-install:6530
 msgid "Como configurar a placa"
 msgstr ""
 
-#: void-install:6491
+#: void-install:6532
 msgid "Automático (DHCP)"
 msgstr ""
 
-#: void-install:6492 void-install:6547
+#: void-install:6533 void-install:6588
 msgid "IP fixo"
 msgstr ""
 
-#: void-install:6531
+#: void-install:6572
 msgid "Interface não informada"
 msgstr ""
 
-#: void-install:6533
+#: void-install:6574
 msgid "Interface inexistente"
 msgstr ""
 
-#: void-install:6535
+#: void-install:6576
 msgid "IP inválido"
 msgstr ""
 
-#: void-install:6537
+#: void-install:6578
 msgid "Máscara (CIDR) inválida, use de 1 a 32"
 msgstr ""
 
-#: void-install:6539
+#: void-install:6580
 msgid "Gateway inválido"
 msgstr ""
 
-#: void-install:6541
+#: void-install:6582
 msgid "DNS 1 inválido"
 msgstr ""
 
-#: void-install:6543
+#: void-install:6584
 msgid "DNS 2 inválido"
 msgstr ""
 
-#: void-install:6565
+#: void-install:6606
 msgid "Configuração de IP fixo"
 msgstr ""
 
-#: void-install:6566
+#: void-install:6607
 msgid "Preencha os dados:"
 msgstr ""
 
-#: void-install:6570
+#: void-install:6611
 msgid "Máscara (CIDR)"
 msgstr ""
 
-#: void-install:6596
+#: void-install:6637
 msgid "Aplicar essas configurações?"
 msgstr ""
 
-#: void-install:6597
+#: void-install:6638
 msgid "Interface"
 msgstr ""
 
-#: void-install:6598
+#: void-install:6639
 msgid "IP"
 msgstr ""
 
-#: void-install:6599
+#: void-install:6640
 msgid "Gateway"
 msgstr ""
 
-#: void-install:6600
+#: void-install:6641
 msgid "DNS"
 msgstr ""
 
-#: void-install:6632
+#: void-install:6673
 msgid "Aplicando configuração do NetworkManager"
 msgstr ""
 
-#: void-install:6707
+#: void-install:6748
 msgid "Leve e simples, ideal para computadores antigos, Xorg"
 msgstr ""
 
-#: void-install:6708
+#: void-install:6749
 msgid "Display manager moderno, Xorg e Wayland"
 msgstr ""
 
-#: void-install:6709
+#: void-install:6750
 msgid "Moderno, Xorg e Wayland"
 msgstr ""
 
-#: void-install:6710
+#: void-install:6751
 msgid "Leve e flexível, Xorg (Wayland limitado)"
 msgstr ""
 
-#: void-install:6747
+#: void-install:6789
 msgid "É aconselhável escolhar sddm para compatibilidade"
 msgstr ""
 
-#: void-install:6748
+#: void-install:6790
 msgid "Deseja ativar o sddm como Display Manager?"
 msgstr ""
 
-#: void-install:6757
+#: void-install:6799
 msgid "É aconselhável escolhar greetd para compatibilidade"
 msgstr ""
 
-#: void-install:6758
+#: void-install:6800
 msgid "Deseja ativar o greetd como Display Manager?"
 msgstr ""
 
-#: void-install:6767
+#: void-install:6809
 msgid "O login automático permite iniciar o ambiente gráfico"
 msgstr ""
 
-#: void-install:6768
+#: void-install:6810
 msgid "sem solicitar usuário e senha no boot."
 msgstr ""
 
-#: void-install:6769
+#: void-install:6811
 msgid "Deseja ativar o login automático no Display Manager?"
 msgstr ""
 
-#: void-install:6869
+#: void-install:6911
 msgid "Customização"
 msgstr ""
 
-#: void-install:6879 void-install:8948 void-install:10477
+#: void-install:6921 void-install:8994 void-install:10523
 msgid "Sim"
 msgstr ""
 
-#: void-install:6879 void-install:10478
+#: void-install:6921 void-install:10524
 msgid "Não"
 msgstr ""
 
-#: void-install:6997
+#: void-install:7039
 msgid ""
 "Os repositórios do VoidBR parecem estar fora do ar no momento (voidbr.org, "
 "voidlinux.com.br e chililinux.com não responderam)."
 msgstr ""
 
-#: void-install:6998
+#: void-install:7040
 msgid ""
 "Escolha outro mirror manualmente na tela de Mirror, ou tente novamente mais "
 "tarde."
 msgstr ""
 
-#: void-install:7012
+#: void-install:7054
 msgid ""
 "Fonte \"local\" foi selecionada automaticamente (sem internet disponível), "
 "mas nenhuma ISO foi detectada no sistema para usar como fonte de pacotes."
 msgstr ""
 
-#: void-install:7013
+#: void-install:7055
 msgid ""
 "Conecte a internet (menu Wifi) e escolha network/networkFull na tela de "
 "Source, ou verifique se a ISO/pendrive está conectada corretamente."
 msgstr ""
 
-#: void-install:7051
+#: void-install:7093
 msgid "Criando chave aleatória"
 msgstr ""
 
-#: void-install:7052
+#: void-install:7094
 msgid "Adicionando a chave ao volume criptografado"
 msgstr ""
 
-#: void-install:7053
+#: void-install:7095
 msgid "Alterando permissões para proteger a chave"
 msgstr ""
 
-#: void-install:7146
+#: void-install:7188
 msgid "Aplicando ajustes no GRUB"
 msgstr ""
 
-#: void-install:7155
+#: void-install:7197
 msgid "Aplicando ajustes no Limine"
 msgstr ""
 
-#: void-install:7216 void-install:7282
+#: void-install:7258 void-install:7324
 msgid "Regenerando initramfs com suporte a LUKS/LVM"
 msgstr ""
 
-#: void-install:7231 void-install:7243 void-install:7286 void-install:7300
+#: void-install:7273 void-install:7285 void-install:7328 void-install:7342
 msgid "para a plataforma"
 msgstr ""
 
-#: void-install:7235
+#: void-install:7277
 msgid "Módulos do GRUB (i386-pc) não encontrados no sistema."
 msgstr ""
 
-#: void-install:7235
+#: void-install:7277
 msgid ""
 "O pacote correspondente não veio no sistema live usado nesta instalação 100% "
 "local, e a atualização pela internet não foi liberada."
 msgstr ""
 
-#: void-install:7235 void-install:7248 void-install:7296
+#: void-install:7277 void-install:7290 void-install:7338
 msgid ""
 "Refaça a instalação permitindo atualizar pela internet, ou use uma ISO que "
 "já inclua esse pacote."
 msgstr ""
 
-#: void-install:7248
+#: void-install:7290
 msgid "Módulos do GRUB"
 msgstr ""
 
-#: void-install:7248
+#: void-install:7290
 msgid "não encontrados no sistema."
 msgstr ""
 
-#: void-install:7248
+#: void-install:7290
 msgid ""
 "O pacote grub-x86_64-efi não veio no sistema live usado nesta instalação "
 "100% local, e a atualização pela internet não foi liberada. Sem ele, o boot "
 "EFI não pode ser configurado."
 msgstr ""
 
-#: void-install:7296
+#: void-install:7338
 msgid "Arquivos do Limine não encontrados no sistema."
 msgstr ""
 
-#: void-install:7296
+#: void-install:7338
 msgid ""
 "O pacote limine não veio no sistema live usado nesta instalação 100% local, "
 "e a atualização pela internet não foi liberada."
 msgstr ""
 
-#: void-install:7313
+#: void-install:7355
 msgid "Limpando entradas Limine antigas do NVRAM"
 msgstr ""
 
-#: void-install:7327
+#: void-install:7369
 msgid "Registrando Limine no firmware (NVRAM)"
 msgstr ""
 
-#: void-install:7342 void-install:7344
+#: void-install:7384 void-install:7386
 msgid "não encontrado"
 msgstr ""
 
-#: void-install:7342 void-install:7344 void-install:7350
+#: void-install:7384 void-install:7386 void-install:7392
 msgid "entrada de boot não registrada na VM"
 msgstr ""
 
-#: void-install:7350
+#: void-install:7392
 msgid "falhou"
 msgstr ""
 
-#: void-install:7363
+#: void-install:7405
 msgid "Gerando configuração do Limine"
 msgstr ""
 
-#: void-install:7410
+#: void-install:7452
 msgid "Criando chaves"
 msgstr ""
 
-#: void-install:7494
+#: void-install:7536
 msgid "Criando diretório de chaves em"
 msgstr ""
 
-#: void-install:7498
+#: void-install:7540
 msgid "Copiando chaves locais para"
 msgstr ""
 
-#: void-install:7502
+#: void-install:7544
 msgid "Copiando chaves da ISO para"
 msgstr ""
 
-#: void-install:7513
+#: void-install:7555
 msgid "Instalando bootstrap"
 msgstr ""
 
-#: void-install:7673
+#: void-install:7718
 msgid "Aplicando ajustes no AccountsService"
 msgstr ""
 
-#: void-install:7789
+#: void-install:7834
 msgid "sessão '%s' não encontrada, login automático não configurado"
 msgstr ""
 
-#: void-install:7874
+#: void-install:7919
 msgid "VOLUME GROUP"
 msgstr ""
 
-#: void-install:7875
+#: void-install:7920
 msgid "Já existe um Volume Group chamado"
 msgstr ""
 
-#: void-install:7875
+#: void-install:7920
 msgid "em outro disco"
 msgstr ""
 
-#: void-install:7875
+#: void-install:7920
 msgid "fora do disco que está sendo instalado agora."
 msgstr ""
 
-#: void-install:7876
+#: void-install:7921
 msgid "Escolha outro nome de Volume Group para continuar."
 msgstr ""
 
-#: void-install:8102
+#: void-install:8148
 msgid ""
 "Instalação 100% local: usando bootloader/pacotes base já presentes no "
 "sistema live, sem acessar a internet."
 msgstr ""
 
-#: void-install:8107
+#: void-install:8153
 msgid "Instalando Pacotes Base"
 msgstr ""
 
-#: void-install:8115
+#: void-install:8161
 msgid "Instalando Kernel"
 msgstr ""
 
-#: void-install:8116
+#: void-install:8162
 msgid "Instalando Firmware"
 msgstr ""
 
-#: void-install:8117
+#: void-install:8163
 msgid "Instalando Daemons"
 msgstr ""
 
-#: void-install:8118
+#: void-install:8164
 msgid "Instalando Extras"
 msgstr ""
 
-#: void-install:8119
+#: void-install:8165
 msgid "Instalando Pacotes customizados"
 msgstr ""
 
-#: void-install:8136
+#: void-install:8182
 msgid "Otimizando uso de memória"
 msgstr ""
 
-#: void-install:8158 void-install:8165
+#: void-install:8204 void-install:8211
 msgid "Instalando Meta Pacote DM"
 msgstr ""
 
-#: void-install:8160 void-install:8166
+#: void-install:8206 void-install:8212
 msgid "Instalando Meta Pacote DM Config"
 msgstr ""
 
-#: void-install:8226
+#: void-install:8272
 msgid "Configurando tema Plymouth"
 msgstr ""
 
-#: void-install:8231
+#: void-install:8277
 msgid "Validando configuração para FINALIZAR"
 msgstr ""
 
-#: void-install:8412
+#: void-install:8458
 msgid "o sistema iniciou em UEFI, mas o disco não tem partição EFI System."
 msgstr ""
 
-#: void-install:8413 void-install:8429
+#: void-install:8459 void-install:8475
 msgid "Crie uma partição de"
 msgstr ""
 
-#: void-install:8413 void-install:8429
+#: void-install:8459 void-install:8475
 msgid "do tipo"
 msgstr ""
 
-#: void-install:8413 void-install:8429
+#: void-install:8459 void-install:8475
 msgid "no disco"
 msgstr ""
 
-#: void-install:8414 void-install:8430
+#: void-install:8460 void-install:8476
 msgid "ou use o particionamento automático."
 msgstr ""
 
-#: void-install:8421
+#: void-install:8467
 msgid "Partição BIOS boot não encontrada no disco"
 msgstr ""
 
-#: void-install:8422
+#: void-install:8468
 msgid "O sistema vai iniciar apenas em modo UEFI."
 msgstr ""
 
-#: void-install:8428
+#: void-install:8474
 msgid "disco GPT em modo BIOS precisa de uma partição BIOS boot."
 msgstr ""
 
-#: void-install:8448
+#: void-install:8494
 msgid "Aguarde... Verificando disco e partições"
 msgstr ""
 
-#: void-install:8496
+#: void-install:8542
 msgid ""
 "O sistema foi iniciado em modo UEFI, mas o disco selecionado para instalar o "
 "bootloader não possui tabela GPT."
 msgstr ""
 
-#: void-install:8497
+#: void-install:8543
 msgid "Para instalação em modo UEFI, o disco precisa usar GPT."
 msgstr ""
 
-#: void-install:8498
+#: void-install:8544
 msgid "Refaça a tabela de partição como GPT ou escolha outro disco."
 msgstr ""
 
-#: void-install:8499
+#: void-install:8545
 msgid "Deseja continuar sem suporte a UEFI?"
 msgstr ""
 
-#: void-install:8567
+#: void-install:8613
 msgid ""
 "o ponto de montagem do sistema de arquivos raiz (/) ainda não foi "
 "configurado."
 msgstr ""
 
-#: void-install:8644
+#: void-install:8690
 msgid "Usar"
 msgstr ""
 
-#: void-install:8645
+#: void-install:8691
 msgid "Particionar"
 msgstr ""
 
-#: void-install:8659
+#: void-install:8705
 msgid "desconhecida"
 msgstr ""
 
-#: void-install:8679
+#: void-install:8725
 msgid "Disco:"
 msgstr ""
 
-#: void-install:8679
+#: void-install:8725
 msgid "Modelo:"
 msgstr ""
 
-#: void-install:8679
+#: void-install:8725
 msgid "Tabela:"
 msgstr ""
 
-#: void-install:8681
+#: void-install:8727
 msgid ""
 "O Disco acima já possui partições. Você quer usar essas partições assim "
 "mesmo ou particionar o disco agora?"
 msgstr ""
 
-#: void-install:8682
+#: void-install:8728
 msgid ""
 "Se não tiver certeza, use o particionamento automático: ele apaga somente "
 "este disco e cria o layout ideal."
 msgstr ""
 
-#: void-install:8684
+#: void-install:8730
 msgid "Usar as partições atuais (definir no FileSystem)"
 msgstr ""
 
-#: void-install:8685
+#: void-install:8731
 msgid "Abrir o particionamento (automático recomendado)"
 msgstr ""
 
-#: void-install:8706
+#: void-install:8752
 msgid "Automático"
 msgstr ""
 
-#: void-install:8707
+#: void-install:8753
 msgid "Corrigir"
 msgstr ""
 
-#: void-install:8708
+#: void-install:8754
 msgid "Menu"
 msgstr ""
 
-#: void-install:8729 void-install:8927
+#: void-install:8775 void-install:8973
 msgid "O layout do disco"
 msgstr ""
 
-#: void-install:8729
+#: void-install:8775
 msgid "não está pronto para a instalação."
 msgstr ""
 
-#: void-install:8730
+#: void-install:8776
 msgid "Recomendado: particionamento automático"
 msgstr ""
 
-#: void-install:8731
+#: void-install:8777
 msgid "layout testado (BIOS boot, EFI, raiz, swap/home opcionais)"
 msgstr ""
 
-#: void-install:8732
+#: void-install:8778
 msgid "inicia em UEFI e em BIOS"
 msgstr ""
 
-#: void-install:8733
+#: void-install:8779
 msgid "pontos de montagem e formatação já definidos"
 msgstr ""
 
-#: void-install:8734
+#: void-install:8780
 msgid "opção de criptografia (LUKS) e LVM"
 msgstr ""
 
-#: void-install:8735
+#: void-install:8781
 msgid "O automático apaga"
 msgstr ""
 
-#: void-install:8735
+#: void-install:8781
 msgid "somente"
 msgstr ""
 
-#: void-install:8735
+#: void-install:8781
 msgid "o disco"
 msgstr ""
 
-#: void-install:8737
+#: void-install:8783
 msgid "Os outros discos"
 msgstr ""
 
-#: void-install:8737
+#: void-install:8783
 msgid "NÃO serão alterados."
 msgstr ""
 
-#: void-install:8739
+#: void-install:8785
 msgid "Particionar automaticamente (recomendado)"
 msgstr ""
 
-#: void-install:8740
+#: void-install:8786
 msgid "Voltar à lista e ajustar manualmente"
 msgstr ""
 
-#: void-install:8741
+#: void-install:8787
 msgid "Voltar ao menu (FileSystem fica pendente)"
 msgstr ""
 
-#: void-install:8758
+#: void-install:8804
 msgid "Formatar"
 msgstr ""
 
-#: void-install:8759
+#: void-install:8805
 msgid "Manter"
 msgstr ""
 
-#: void-install:8782 void-install:8941
+#: void-install:8828 void-install:8987
 msgid "A partição"
 msgstr ""
 
-#: void-install:8782 void-install:8942
+#: void-install:8828 void-install:8988
 msgid "NÃO será formatada"
 msgstr ""
 
-#: void-install:8782
+#: void-install:8828
 msgid "e já contém arquivos."
 msgstr ""
 
-#: void-install:8783
+#: void-install:8829
 msgid "O VoidBR será instalado por cima deles, misturando com o que já existe."
 msgstr ""
 
-#: void-install:8785
+#: void-install:8831
 msgid "Formatar a partição e instalar do zero (recomendado)"
 msgstr ""
 
-#: void-install:8786
+#: void-install:8832
 msgid "Instalar por cima mesmo assim"
 msgstr ""
 
-#: void-install:8837
+#: void-install:8883
 msgid "Modo de boot:"
 msgstr ""
 
-#: void-install:8840
+#: void-install:8886
 msgid "Disco sem tabela de partições"
 msgstr ""
 
-#: void-install:8843
+#: void-install:8889
 msgid "— em UEFI a tabela precisa ser GPT"
 msgstr ""
 
-#: void-install:8851
+#: void-install:8897
 msgid "Partição BIOS boot"
 msgstr ""
 
-#: void-install:8853
+#: void-install:8899
 msgid "Partição BIOS boot (opcional em UEFI)"
 msgstr ""
 
-#: void-install:8855
+#: void-install:8901
 msgid "Falta partição BIOS boot (obrigatória em BIOS com GPT)"
 msgstr ""
 
-#: void-install:8862
+#: void-install:8908
 msgid "Partição EFI System"
 msgstr ""
 
-#: void-install:8864
+#: void-install:8910
 msgid "Falta partição EFI System (obrigatória em UEFI)"
 msgstr ""
 
-#: void-install:8870
+#: void-install:8916
 msgid "Partição disponível para a raiz (/)"
 msgstr ""
 
-#: void-install:8872
+#: void-install:8918
 msgid "Nenhuma partição disponível para a raiz (/)"
 msgstr ""
 
-#: void-install:8894
+#: void-install:8940
 msgid "A partição EFI"
 msgstr ""
 
-#: void-install:8894
+#: void-install:8940
 msgid "tem só"
 msgstr ""
 
-#: void-install:8895
+#: void-install:8941
 msgid ""
 "O Limine copia o kernel e o initramfs para ela, e esse espaço pode não ser "
 "suficiente."
 msgstr ""
 
-#: void-install:8896
+#: void-install:8942
 msgid ""
 "Recomendado: partição EFI com 300 MiB ou mais, ou usar o GRUB como "
 "bootloader."
 msgstr ""
 
-#: void-install:8897
+#: void-install:8943
 msgid "Deseja continuar mesmo assim?"
 msgstr ""
 
-#: void-install:8927
+#: void-install:8973
 msgid "não atende ao esquema exigido:"
 msgstr ""
 
-#: void-install:8929 void-install:8989
+#: void-install:8975 void-install:9035
 msgid "Deseja ir para o particionamento agora?"
 msgstr ""
 
-#: void-install:8941
+#: void-install:8987
 msgid "foi sugerida como raiz"
 msgstr ""
 
-#: void-install:8942
+#: void-install:8988
 msgid "mas"
 msgstr ""
 
-#: void-install:8942
+#: void-install:8988
 msgid "ela foi criada fora do instalador e pode conter dados."
 msgstr ""
 
-#: void-install:8944
+#: void-install:8990
 msgid "Para instalar do zero nela:"
 msgstr ""
 
-#: void-install:8945
+#: void-install:8991
 msgid "selecione a partição na lista e escolha"
 msgstr ""
 
-#: void-install:8945 void-install:10424
+#: void-install:8991 void-install:10470
 msgid "Mudar"
 msgstr ""
 
-#: void-install:8946
+#: void-install:8992
 msgid "escolha o sistema de arquivos"
 msgstr ""
 
-#: void-install:8946
+#: void-install:8992
 msgid "é o recomendado"
 msgstr ""
 
-#: void-install:8947
+#: void-install:8993
 msgid "confirme o ponto de montagem"
 msgstr ""
 
-#: void-install:8948
+#: void-install:8994
 msgid "em"
 msgstr ""
 
-#: void-install:8948
+#: void-install:8994
 msgid "Criar um novo sistema de arquivos"
 msgstr ""
 
-#: void-install:8948
+#: void-install:8994
 msgid "responda"
 msgstr ""
 
-#: void-install:8970
+#: void-install:9016
 msgid "Particionar disco"
 msgstr ""
 
-#: void-install:8974
+#: void-install:9020
 msgid "Disco de armazenamento não foi escolhido"
 msgstr ""
 
-#: void-install:8986 void-install:10744
+#: void-install:9032 void-install:10864
 msgid "=== CONTAINER LUKS ENCONTRADO ==="
 msgstr ""
 
-#: void-install:8987 void-install:10745
+#: void-install:9033 void-install:10865
 msgid ""
 "Foi encontrada uma partição LUKS de uma instalação anterior neste disco."
 msgstr ""
 
-#: void-install:8988 void-install:10746
+#: void-install:9034 void-install:10866
 msgid "Ela não será reaproveitada e não pode ser usada como está."
 msgstr ""
 
-#: void-install:8999
+#: void-install:9045
 msgid "Disco de armazenamento não foi particionado"
 msgstr ""
 
-#: void-install:9000
+#: void-install:9046
 msgid "Deseja particionar agora?"
 msgstr ""
 
-#: void-install:9013
+#: void-install:9059
 msgid "Abrir o particionamento (automático, cfdisk, fdisk, gdisk, parted)"
 msgstr ""
 
-#: void-install:9130
+#: void-install:9176
 msgid "Por favor, especifique o ponto de montagem para"
 msgstr ""
 
-#: void-install:9137
+#: void-install:9183
 msgid "esse ponto de montagem não é suportado. Altere e tente novamente."
 msgstr ""
 
-#: void-install:9144
+#: void-install:9190
 msgid "ponto de montagem raiz nao pode ser NFTS. Altere e tente novamente."
 msgstr ""
 
-#: void-install:9166
+#: void-install:9212
 msgid "Criar um novo sistema de arquivos em"
 msgstr ""
 
-#: void-install:9256
+#: void-install:9302
 msgid "Português"
 msgstr ""
 
-#: void-install:9257
+#: void-install:9303
 msgid "Inglês"
 msgstr ""
 
-#: void-install:9258
+#: void-install:9304
 msgid "Alemão"
 msgstr ""
 
-#: void-install:9259
+#: void-install:9305
 msgid "Francês"
 msgstr ""
 
-#: void-install:9260
+#: void-install:9306
 msgid "Espanhol"
 msgstr ""
 
-#: void-install:9261
+#: void-install:9307
 msgid "Italiano"
 msgstr ""
 
-#: void-install:9286
+#: void-install:9332
 msgid "Aguarde..."
 msgstr ""
 
-#: void-install:9289
+#: void-install:9335
 msgid "binário não foi localizado no"
 msgstr ""
 
-#: void-install:9290
+#: void-install:9336
 msgid "binário não foi localizado na pasta local:"
 msgstr ""
 
-#: void-install:9291
+#: void-install:9337
 msgid "DICA: instale o pacote voidbr-utils"
 msgstr ""
 
-#: void-install:9360 void-install:9361
+#: void-install:9406 void-install:9407
 msgid "sim"
 msgstr ""
 
-#: void-install:9360 void-install:9361
+#: void-install:9406 void-install:9407
 msgid "não"
 msgstr ""
 
-#: void-install:9370 void-install:9486 void-install:9513
+#: void-install:9416 void-install:9532 void-install:9559
 msgid "Avançado"
 msgstr ""
 
-#: void-install:9374
+#: void-install:9420
 msgid "Criptografia de disco completo + LVM (opcional)"
 msgstr ""
 
-#: void-install:9375
+#: void-install:9421
 msgid "Gerenciamento de Volume Lógico LVM (opcional)"
 msgstr ""
 
-#: void-install:9377
+#: void-install:9423
 msgid "Utilitário para clonar discos (opcional)"
 msgstr ""
 
-#: void-install:9478
+#: void-install:9524
 msgid "Teclado, fuso horário e localidade"
 msgstr ""
 
-#: void-install:9486
+#: void-install:9532
 msgid "Saúde do disco, criptografia, LVM e utilitários de disco"
 msgstr ""
 
-#: void-install:9487
+#: void-install:9533
 msgid "Seletor de temas do dialog (opcional)"
 msgstr ""
 
-#: void-install:9489
+#: void-install:9535
 msgid "Prompt de comando - Exit para voltar"
 msgstr ""
 
-#: void-install:9541
+#: void-install:9587
 msgid "Licença GPL v3+: GNU GPL versão 3 ou posterior"
 msgstr ""
 
-#: void-install:9542
+#: void-install:9588
 msgid "Este é um software livre: você é livre para alterá-lo e redistribuí-lo."
 msgstr ""
 
-#: void-install:9543
+#: void-install:9589
 msgid "NÃO HÁ QUALQUER GARANTIA, na máxima extensão permitida em lei."
 msgstr ""
 
-#: void-install:9568
+#: void-install:9614
 msgid "Desligando saída de cores"
 msgstr ""
 
-#: void-install:9572
+#: void-install:9618
 msgid "Ativando resumo na saída"
 msgstr ""
 
-#: void-install:9576
+#: void-install:9622
 msgid "Ligando modo gráfico"
 msgstr ""
 
-#: void-install:9589
+#: void-install:9635
 msgid "usar -h para ajuda"
 msgstr ""
 
-#: void-install:9695
+#: void-install:9741
 msgid ""
 "o ponto de montagem para o sistema de arquivos raiz (/) ainda não foi "
 "configurado."
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid "Como preencher os percentuais dos volumes lógicos:"
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid ""
 "Cada percentual é relativo ao TOTAL do espaço reservado — não precisa se "
 "preocupar com \"o que sobra\", o script calcula isso por você."
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid "A SOMA de tudo que você preencher precisa fechar, no máximo, 100%."
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid ""
 "Digite só o número, sem o \"%\" (ex: root=25, boot=2, var=5, home=68 — "
 "soma=100 cria os quatro volumes nesses tamanhos exatos)."
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid "Padrão: root=100, boot/swap/var/home em branco"
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid ""
 "tudo fica dentro de uma única partição; boot, swap, var e home continuam "
 "existindo como pastas normais dentro de /, sem volume lógico separado."
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid ""
 "Deixe em branco (ou \\\"0\\\") o campo que não quiser como volume separado."
 msgstr ""
 
-#: void-install:9723
+#: void-install:9769
 msgid ""
 "Também aceita tamanho absoluto em vez de percentual (ex: 10G, 500M) — nesse "
 "caso é descontado do total, e os demais percentuais se referem ao que sobrou."
 msgstr ""
 
-#: void-install:9785
+#: void-install:9831
 msgid "Reset"
 msgstr ""
 
-#: void-install:9788
+#: void-install:9834
 msgid "O tamanho das partições é uma questão de preferência pessoal."
 msgstr ""
 
-#: void-install:9844
+#: void-install:9890
 msgid "Já existe um Volume Group"
 msgstr ""
 
-#: void-install:9844
+#: void-install:9890
 msgid "associado a esse disco."
 msgstr ""
 
-#: void-install:9845
+#: void-install:9891
 msgid "Deseja prosseguir e recriar?"
 msgstr ""
 
-#: void-install:9879 void-install:9880 void-install:9881 void-install:9882
+#: void-install:9925 void-install:9926 void-install:9927 void-install:9928
 msgid "(nenhum)"
 msgstr ""
 
-#: void-install:9912
+#: void-install:9958
 msgid "Grupo de Volume"
 msgstr ""
 
-#: void-install:9913
+#: void-install:9959
 msgid "O nome do grupo de volumes não pode estar vazio."
 msgstr ""
 
-#: void-install:9913 void-install:9957 void-install:9972 void-install:9987
-#: void-install:10002 void-install:10017 void-install:10032 void-install:10047
+#: void-install:9959 void-install:10003 void-install:10018 void-install:10033
+#: void-install:10048 void-install:10063 void-install:10078 void-install:10093
 msgid "Novamente?"
 msgstr ""
 
-#: void-install:9931
+#: void-install:9977
 msgid "Device :"
 msgstr ""
 
-#: void-install:9932
+#: void-install:9978
 msgid "Tamanho :"
 msgstr ""
 
-#: void-install:9954
+#: void-install:10000
 msgid "Soma :"
 msgstr ""
 
-#: void-install:9956
+#: void-install:10002
 msgid "Volumes lógicos"
 msgstr ""
 
-#: void-install:9957
+#: void-install:10003
 msgid "A soma das partições excede o tamanho da partição de destino."
 msgstr ""
 
-#: void-install:9971
+#: void-install:10017
 msgid "Volume lógico raiz"
 msgstr ""
 
-#: void-install:9972
+#: void-install:10018
 msgid ""
 "O volume lógico root não pode ficar vazio, nem ter tamanho ou unidade fora "
 "do padrão (K|M|G|T|%)."
 msgstr ""
 
-#: void-install:9986 void-install:10001 void-install:10016 void-install:10031
+#: void-install:10032 void-install:10047 void-install:10062 void-install:10077
 msgid "Volume lógico"
 msgstr ""
 
-#: void-install:9987
+#: void-install:10033
 msgid ""
 "O volume lógico boot não pode ter tamanho ou unidade fora do padrão (K|M|G|T|"
 "%)."
 msgstr ""
 
-#: void-install:10002
+#: void-install:10048
 msgid ""
 "O volume lógico swap não pode ter tamanho ou unidade fora do padrão (K|M|G|T|"
 "%)."
 msgstr ""
 
-#: void-install:10017
+#: void-install:10063
 msgid ""
 "O volume lógico home não pode ter tamanho ou unidade fora do padrão (K|M|G|T|"
 "%)."
 msgstr ""
 
-#: void-install:10032
+#: void-install:10078
 msgid ""
 "O volume lógico var não pode ter tamanho ou unidade fora do padrão (K|M|G|T|"
 "%)."
 msgstr ""
 
-#: void-install:10046
+#: void-install:10092
 msgid "Senha"
 msgstr ""
 
-#: void-install:10047
+#: void-install:10093
 msgid "As senhas não conferem, ou estão vazias."
 msgstr ""
 
-#: void-install:10064
+#: void-install:10110
 msgid "Confirmação"
 msgstr ""
 
-#: void-install:10065
+#: void-install:10111
 msgid "Confira antes de prosseguir:"
 msgstr ""
 
-#: void-install:10068
+#: void-install:10114
 msgid "Deseja prosseguir com essa configuração?"
 msgstr ""
 
-#: void-install:10142
+#: void-install:10188
 msgid "Formatando e criptografando a unidade"
 msgstr ""
 
-#: void-install:10207
+#: void-install:10253
 msgid "Criando a unidade física LVM:"
 msgstr ""
 
-#: void-install:10212
+#: void-install:10258
 msgid "Criando o grupo de volumes LVM:"
 msgstr ""
 
-#: void-install:10233
+#: void-install:10279
 msgid "Criando o volume lógico:"
 msgstr ""
 
-#: void-install:10292
+#: void-install:10338
 msgid "Removendo VG (Volume Group)"
 msgstr ""
 
-#: void-install:10296
+#: void-install:10342
 msgid "Removendo PVs (Volumes Fisícos)"
 msgstr ""
 
-#: void-install:10315
+#: void-install:10361
 msgid "Info: Nenhum VG localizado no sistema."
 msgstr ""
 
-#: void-install:10346
+#: void-install:10392
 msgid "AVISO"
 msgstr ""
 
-#: void-install:10346
+#: void-install:10392
 msgid "É importante lembrar que remover um VG"
 msgstr ""
 
-#: void-install:10347
+#: void-install:10393
 msgid "é uma operação irreversível e pode resultar em perda de dados."
 msgstr ""
 
-#: void-install:10348
+#: void-install:10394
 msgid "Certifique-se de fazer backup de seus dados."
 msgstr ""
 
-#: void-install:10349
+#: void-install:10395
 msgid "Todos os dados do disco serão apagados!"
 msgstr ""
 
-#: void-install:10350
+#: void-install:10396
 msgid "Deseja continuar?"
 msgstr ""
 
-#: void-install:10373
+#: void-install:10419
 msgid "Use as teclas"
 msgstr ""
 
-#: void-install:10374
+#: void-install:10420
 msgid "PARA CIMA"
 msgstr ""
 
-#: void-install:10375
+#: void-install:10421
 msgid "e"
 msgstr ""
 
-#: void-install:10376
+#: void-install:10422
 msgid "PARA BAIXO"
 msgstr ""
 
-#: void-install:10377
+#: void-install:10423
 msgid "para navegar"
 msgstr ""
 
-#: void-install:10378
+#: void-install:10424
 msgid "Use"
 msgstr ""
 
-#: void-install:10379
+#: void-install:10425
 msgid "para alternar entre os botões"
 msgstr ""
 
-#: void-install:10380
+#: void-install:10426
 msgid "para selecionar/aceitar"
 msgstr ""
 
-#: void-install:10387
+#: void-install:10433
 msgid "Aparentemente o tarball rootfs"
 msgstr ""
 
-#: void-install:10388
+#: void-install:10434
 msgid "está corrompido."
 msgstr ""
 
-#: void-install:10389
+#: void-install:10435
 msgid "Testar a integridade e reiniciar a instalação ?"
 msgstr ""
 
-#: void-install:10392
+#: void-install:10438
 msgid "Tamanho disco insuficiente para criar partições com swap"
 msgstr ""
 
-#: void-install:10393
+#: void-install:10439
 msgid "Deseja prosseguir SEM partição de swap?"
 msgstr ""
 
-#: void-install:10394
+#: void-install:10440
 msgid "Deseja criar partição de swap ?"
 msgstr ""
 
-#: void-install:10395
+#: void-install:10441
 msgid "Acompanhe a evolução da instalação            "
 msgstr ""
 
-#: void-install:10396
+#: void-install:10442
 msgid "e/ou pelo terminal tty8        "
 msgstr ""
 
-#: void-install:10397
+#: void-install:10443
 msgid "Usar os pacotes já presentes na imagem ISO (clonagem da ISO)"
 msgstr ""
 
-#: void-install:10398
+#: void-install:10444
 msgid ""
 "Usar tarball base e atualizar via internet (funciona em qualquer host Linux)"
 msgstr ""
 
-#: void-install:10399
+#: void-install:10445
 msgid ""
 "Baixar todos os pacotes diretamente da internet (requer host Void Linux)"
 msgstr ""
 
-#: void-install:10400
+#: void-install:10446
 msgid "Selecionar fonte da instalação"
 msgstr ""
 
-#: void-install:10401
+#: void-install:10447
 msgid "Definições"
 msgstr ""
 
-#: void-install:10402
+#: void-install:10448
 msgid "não definido"
 msgstr ""
 
-#: void-install:10403
+#: void-install:10449
 msgid "Ajustando senha usuário"
 msgstr ""
 
-#: void-install:10404
+#: void-install:10450
 msgid "Ativando o bash para o usuário"
 msgstr ""
 
-#: void-install:10405
+#: void-install:10451
 msgid "Criando usuário"
 msgstr ""
 
-#: void-install:10406
+#: void-install:10452
 msgid "MENU DE INSTALAÇÃO"
 msgstr ""
 
-#: void-install:10407
+#: void-install:10453
 msgid "Desmontando ambiente"
 msgstr ""
 
-#: void-install:10408
+#: void-install:10454
 msgid "Montando ambiente"
 msgstr ""
 
-#: void-install:10409
+#: void-install:10455
 msgid "Entrando no ambiente chroot"
 msgstr ""
 
-#: void-install:10410
+#: void-install:10456
 msgid "Montando partição"
 msgstr ""
 
-#: void-install:10411
+#: void-install:10457
 msgid "Gerando"
 msgstr ""
 
-#: void-install:10412
+#: void-install:10458
 msgid "Ajustando"
 msgstr ""
 
-#: void-install:10413
+#: void-install:10459
 msgid "Copiando"
 msgstr ""
 
-#: void-install:10414
+#: void-install:10460
 msgid "Descompactando"
 msgstr ""
 
-#: void-install:10415
+#: void-install:10461
 msgid "Atualizando"
 msgstr ""
 
-#: void-install:10417
+#: void-install:10463
 msgid "Configurando"
 msgstr ""
 
-#: void-install:10419
+#: void-install:10465
 msgid "ERRO"
 msgstr ""
 
-#: void-install:10420
+#: void-install:10466
 msgid "Aceitar"
 msgstr ""
 
-#: void-install:10421
+#: void-install:10467
 msgid "Conectar"
 msgstr ""
 
-#: void-install:10422
+#: void-install:10468
 msgid "Configurar"
 msgstr ""
 
-#: void-install:10423
+#: void-install:10469
 msgid "Não definido"
 msgstr ""
 
-#: void-install:10426
+#: void-install:10472
 msgid "Saúde disco"
 msgstr ""
 
-#: void-install:10427
+#: void-install:10473
 msgid "Fazer diagnostico da saúde do disco"
 msgstr ""
 
-#: void-install:10428 void-install:10553
+#: void-install:10474 void-install:10599
 msgid "Instalar"
 msgstr ""
 
-#: void-install:10429
+#: void-install:10475
 msgid "Espelho"
 msgstr ""
 
-#: void-install:10432
+#: void-install:10478
 msgid "Sistema de Arquivos"
 msgstr ""
 
-#: void-install:10433
+#: void-install:10479
 msgid "não foi revisado!"
 msgstr ""
 
-#: void-install:10434
+#: void-install:10480
 msgid "Armazenamento"
 msgstr ""
 
-#: void-install:10435
+#: void-install:10481
 msgid "Teclado"
 msgstr ""
 
-#: void-install:10436
+#: void-install:10482
 msgid "Sair sem instalar"
 msgstr ""
 
-#: void-install:10437
+#: void-install:10483
 msgid "Base, sem interface gráfica"
 msgstr ""
 
-#: void-install:10438
+#: void-install:10484
 msgid "Servidor Void"
 msgstr ""
 
-#: void-install:10439
+#: void-install:10485
 msgid "Selecionar espelho dos pacotes"
 msgstr ""
 
-#: void-install:10440
+#: void-install:10486
 msgid "Selecionar disco e partições"
 msgstr ""
 
-#: void-install:10441
+#: void-install:10487
 msgid "Configurar sistema de arquivos e pontos de montagem"
 msgstr ""
 
-#: void-install:10442
+#: void-install:10488
 msgid "Escolher gerenciador e disco para o bootloader"
 msgstr ""
 
-#: void-install:10443
+#: void-install:10489
 msgid "Selecionar layout do teclado"
 msgstr ""
 
-#: void-install:10444
+#: void-install:10490
 msgid "Selecionar fuso horário"
 msgstr ""
 
-#: void-install:10445
+#: void-install:10491
 msgid "Selecionar versão do kernel"
 msgstr ""
 
-#: void-install:10446
+#: void-install:10492
 msgid "Selecionar gerenciador/disco de bootloader"
 msgstr ""
 
-#: void-install:10447
+#: void-install:10493
 msgid "Selecionar localidade do sistema"
 msgstr ""
 
-#: void-install:10448
+#: void-install:10494
 msgid "Selecionar interface gráfico/gerenciador de janelas"
 msgstr ""
 
-#: void-install:10449
+#: void-install:10495
 msgid "Selecionar gerenciador de login"
 msgstr ""
 
-#: void-install:10450
+#: void-install:10496
 msgid "Configurar rede Wi-fi (opcional)"
 msgstr ""
 
-#: void-install:10451
+#: void-install:10497
 msgid "opcional"
 msgstr ""
 
-#: void-install:10452 void-install:10537
+#: void-install:10498 void-install:10583
 msgid "Usuário"
 msgstr ""
 
-#: void-install:10453
+#: void-install:10499
 msgid "Definir usuário,senha,hostname"
 msgstr ""
 
-#: void-install:10454
+#: void-install:10500
 msgid "Iniciar instalação"
 msgstr ""
 
-#: void-install:10455
+#: void-install:10501
 msgid "Encerrar instalação"
 msgstr ""
 
-#: void-install:10456
+#: void-install:10502
 msgid "Instalação abortada"
 msgstr ""
 
-#: void-install:10457
+#: void-install:10503
 msgid "Checando rota de internet para o servidor"
 msgstr ""
 
-#: void-install:10458
+#: void-install:10504
 msgid "ERRO: falha de abertura de"
 msgstr ""
 
-#: void-install:10460
+#: void-install:10506
 msgid "erro: operação não suportada"
 msgstr ""
 
-#: void-install:10461
+#: void-install:10507
 msgid "Voltar"
 msgstr ""
 
-#: void-install:10462
+#: void-install:10508
 msgid "Feito"
 msgstr ""
 
-#: void-install:10463
+#: void-install:10509
 msgid "Escolher"
 msgstr ""
 
-#: void-install:10464 void-install:10472
+#: void-install:10510 void-install:10518
 msgid "Selecionar"
 msgstr ""
 
-#: void-install:10465
+#: void-install:10511
 msgid "Cancelar"
 msgstr ""
 
-#: void-install:10466
+#: void-install:10512
 msgid "Revisar"
 msgstr ""
 
-#: void-install:10467
+#: void-install:10513
 msgid "Prosseguir"
 msgstr ""
 
-#: void-install:10468
+#: void-install:10514
 msgid "Info disco"
 msgstr ""
 
-#: void-install:10469
+#: void-install:10515
 msgid "Info partição"
 msgstr ""
 
-#: void-install:10470
+#: void-install:10516
 msgid "Ok"
 msgstr ""
 
-#: void-install:10473
+#: void-install:10519
 msgid "DISCO DE ORIGEM"
 msgstr ""
 
-#: void-install:10474
+#: void-install:10520
 msgid "Fonte"
 msgstr ""
 
-#: void-install:10475
+#: void-install:10521
 msgid "DISCO DE DESTINO"
 msgstr ""
 
-#: void-install:10476
+#: void-install:10522
 msgid "Escolha o disco de DESTINO:"
 msgstr ""
 
-#: void-install:10479
+#: void-install:10525
 msgid "Ao prosseguir, todos os dados disco DESTINO serão perdidos!"
 msgstr ""
 
-#: void-install:10480
+#: void-install:10526
 msgid "=== AVISO ==="
 msgstr ""
 
-#: void-install:10481
+#: void-install:10527
 msgid "Desmontando sistema de arquivos"
 msgstr ""
 
-#: void-install:10482
+#: void-install:10528
 msgid "Instalação finalizada com sucesso"
 msgstr ""
 
-#: void-install:10483
+#: void-install:10529
 msgid "Falha ao descompactar o tarball"
 msgstr ""
 
-#: void-install:10485
+#: void-install:10531
 msgid "Configurações salvas para instalação"
 msgstr ""
 
-#: void-install:10486
+#: void-install:10532
 msgid "nenhuma operação especificada - usar -h para ajuda"
 msgstr ""
 
-#: void-install:10487
+#: void-install:10533
 msgid "apenas uma operação pode ser usada por vez"
 msgstr ""
 
-#: void-install:10488
+#: void-install:10534
 msgid "Testando disco"
 msgstr ""
 
-#: void-install:10489
+#: void-install:10535
 msgid "Continuar com o particionamento em"
 msgstr ""
 
-#: void-install:10490
+#: void-install:10536
 msgid "Formatando partição"
 msgstr ""
 
-#: void-install:10491
+#: void-install:10537
 msgid "Ativando serviço"
 msgstr ""
 
-#: void-install:10492
+#: void-install:10538
 msgid "Iniciando serviço"
 msgstr ""
 
-#: void-install:10493
+#: void-install:10539
 msgid "permissões"
 msgstr ""
 
-#: void-install:10494
+#: void-install:10540
 msgid "Checando existência do tarball"
 msgstr ""
 
-#: void-install:10495
+#: void-install:10541
 msgid "Verificando a integridade do tarball"
 msgstr ""
 
-#: void-install:10496
+#: void-install:10542
 msgid "Iniciando download de"
 msgstr ""
 
-#: void-install:10497
+#: void-install:10543
 msgid "Criando partições em"
 msgstr ""
 
-#: void-install:10498
+#: void-install:10544
 msgid "Partição Swap"
 msgstr ""
 
-#: void-install:10499
+#: void-install:10545
 msgid "Criando diretório"
 msgstr ""
 
-#: void-install:10500
+#: void-install:10546
 msgid "Atualizando instalação"
 msgstr ""
 
-#: void-install:10501
+#: void-install:10547
 msgid "Removendo pacotes antigos/absoletos"
 msgstr ""
 
-#: void-install:10502
+#: void-install:10548
 msgid "Instalando meta pacote X"
 msgstr ""
 
-#: void-install:10503
+#: void-install:10549
 msgid "Atualizando pacotes base"
 msgstr ""
 
-#: void-install:10504
+#: void-install:10550
 msgid "Atualizando pacotes adicionais em"
 msgstr ""
 
-#: void-install:10505
+#: void-install:10551
 msgid "Visualizar partições do disco"
 msgstr ""
 
-#: void-install:10506
+#: void-install:10552
 msgid "=== ARMAZENAMENTO ==="
 msgstr ""
 
-#: void-install:10507
+#: void-install:10553
 msgid "=== FILE SYSTEM ==="
 msgstr ""
 
-#: void-install:10508
+#: void-install:10554
 msgid "Checando por partições montadas no disco"
 msgstr ""
 
-#: void-install:10509
+#: void-install:10555
 msgid "O disco selecionado contém partições montadas"
 msgstr ""
 
-#: void-install:10510
+#: void-install:10556
 msgid "Escolher outro layout de teclado"
 msgstr ""
 
-#: void-install:10511
+#: void-install:10557
 msgid "Layout atual"
 msgstr ""
 
-#: void-install:10512
+#: void-install:10558
 msgid "Aguarde, Desmontando particao de trabalho"
 msgstr ""
 
-#: void-install:10513
+#: void-install:10559
 msgid "Erro de leitura do disco"
 msgstr ""
 
-#: void-install:10514
+#: void-install:10560
 msgid "Sem rota para o servidor"
 msgstr ""
 
-#: void-install:10515
+#: void-install:10561
 msgid "Check sua conexão com a internet!"
 msgstr ""
 
-#: void-install:10516
+#: void-install:10562
 msgid "não encontrei o comando"
 msgstr ""
 
-#: void-install:10517
+#: void-install:10563
 msgid "IMPOSSÍVEL CONTINUAR"
 msgstr ""
 
-#: void-install:10518
+#: void-install:10564
 msgid "Esse script precisa dos comandos listados acima"
 msgstr ""
 
-#: void-install:10519
+#: void-install:10565
 msgid "Instale-os e/ou verifique se estão no seu"
 msgstr ""
 
-#: void-install:10520
+#: void-install:10566
 msgid "Instalar o(s) comando(s)"
 msgstr ""
 
-#: void-install:10521
+#: void-install:10567
 msgid "INFO: Rode novamente o aplicativo"
 msgstr ""
 
-#: void-install:10522
+#: void-install:10568
 msgid "ERRO na instalação dos comandos. Tente manualmente"
 msgstr ""
 
-#: void-install:10523
+#: void-install:10569
 msgid "Criando inicialização padrão/reserva (roaming) para"
 msgstr ""
 
-#: void-install:10524
+#: void-install:10570
 msgid "Erro não fatal. Para mais detalhes veja o log"
 msgstr ""
 
-#: void-install:10525
+#: void-install:10571
 msgid "gerenciador de janelas (wm)"
 msgstr ""
 
-#: void-install:10526
+#: void-install:10572
 msgid "gerenciador de login (dm)"
 msgstr ""
 
-#: void-install:10527
+#: void-install:10573
 msgid "Tabela MBR (dos)"
 msgstr ""
 
-#: void-install:10528
+#: void-install:10574
 msgid "✓ Detectado: sistema iniciado em modo EFI"
 msgstr ""
 
-#: void-install:10529
+#: void-install:10575
 msgid "✓ Recomendado: EFI"
 msgstr ""
 
-#: void-install:10530
+#: void-install:10576
 msgid "✗ EFI não detectado: sistema iniciado em modo BIOS"
 msgstr ""
 
-#: void-install:10531
+#: void-install:10577
 msgid "✓ Recomendado: GPT_BIOS ou MBR_BIOS"
 msgstr ""
 
-#: void-install:10532
+#: void-install:10578
 msgid "Detectado boot via ISO ↓ é recomendável instalar ↓"
 msgstr ""
 
-#: void-install:10533
+#: void-install:10579
 msgid "ISO não detectada ↓ é recomendável usar NETWORK ou NETWORKFULL ↓"
 msgstr ""
 
-#: void-install:10534
+#: void-install:10580
 msgid "Host VOID não detectado ↓ é recomendável usar NETWORK ↓"
 msgstr ""
 
-#: void-install:10535
+#: void-install:10581
 msgid "Bem-vindo ao instalador %s"
 msgstr ""
 
-#: void-install:10536
+#: void-install:10582
 msgid "Escolha o idioma"
 msgstr ""
 
-#: void-install:10538
+#: void-install:10584
 msgid "Usuário não pode ser root! Novamente?"
 msgstr ""
 
-#: void-install:10539
+#: void-install:10585
 msgid "Usuário não pode estar vazio! Novamente?"
 msgstr ""
 
-#: void-install:10540
+#: void-install:10586
 msgid "Senha do usuário não pode ser vazia! Novamente?"
 msgstr ""
 
-#: void-install:10541
+#: void-install:10587
 msgid "Senha de root não pode ser vazia! Novamente?"
 msgstr ""
 
-#: void-install:10542
+#: void-install:10588
 msgid "Usuário não pode iniciar com números! Novamente?"
 msgstr ""
 
-#: void-install:10543
+#: void-install:10589
 msgid "Usuário não pode iniciar com letras maiúsculas! Novamente?"
 msgstr ""
 
-#: void-install:10544
+#: void-install:10590
 msgid "Hostname não pode estar vazio! Novamente?"
 msgstr ""
 
-#: void-install:10545
+#: void-install:10591
 msgid "Cadastro de usuário cancelado"
 msgstr ""
 
-#: void-install:10546
+#: void-install:10592
 msgid "Rede Wi-Fi"
 msgstr ""
 
-#: void-install:10547
+#: void-install:10593
 msgid "Senha Wi-Fi"
 msgstr ""
 
-#: void-install:10548
+#: void-install:10594
 msgid "Interface Wi-Fi"
 msgstr ""
 
-#: void-install:10549
+#: void-install:10595
 msgid "↓ é recomendável ext4 ↓"
 msgstr ""
 
-#: void-install:10550
+#: void-install:10596
 msgid "Utilitário void-services (opcional)"
 msgstr ""
 
-#: void-install:10551
+#: void-install:10597
 msgid "Serviços"
 msgstr ""
 
-#: void-install:10552
+#: void-install:10598
 msgid "Estilo"
 msgstr ""
 
-#: void-install:10554
+#: void-install:10600
 msgid "Rodar chroot na partição instalada"
 msgstr ""
 
-#: void-install:10555
+#: void-install:10601
 msgid "Ativar modo gráfico"
 msgstr ""
 
-#: void-install:10556
+#: void-install:10602
 msgid "Saída resumida"
 msgstr ""
 
-#: void-install:10557
+#: void-install:10603
 msgid "Mostrar versão do aplicativo"
 msgstr ""
 
-#: void-install:10558
+#: void-install:10604
 msgid "Remove cores da saída"
 msgstr ""
 
-#: void-install:10559
+#: void-install:10605
 msgid "Este help"
 msgstr ""
 
-#: void-install:10560
+#: void-install:10606
 msgid "Carregar arquivo de configuração"
 msgstr ""
 
-#: void-install:10561
+#: void-install:10607
 msgid "Nome Completo"
 msgstr ""
 
-#: void-install:10562
+#: void-install:10608
 msgid "Nome usuario"
 msgstr ""
 
-#: void-install:10563
+#: void-install:10609
 msgid "Senha usuario"
 msgstr ""
 
-#: void-install:10564
+#: void-install:10610
 msgid "Senha root"
 msgstr ""
 
-#: void-install:10565
+#: void-install:10611
 msgid "Disco destino"
 msgstr ""
 
-#: void-install:10566
+#: void-install:10612
 msgid "Gerenciador Janelas"
 msgstr ""
 
-#: void-install:10567
+#: void-install:10613
 msgid "EFI + GPT (recomendado) PCs modernos"
 msgstr ""
 
-#: void-install:10568
+#: void-install:10614
 msgid "BIOS + GPT Compatibilide avançada"
 msgstr ""
 
-#: void-install:10569
+#: void-install:10615
 msgid "BIOS + MBR Computadores antigos"
 msgstr ""
 
-#: void-install:10570
+#: void-install:10616
 msgid "Tabela GPT"
 msgstr ""
 
-#: void-install:10571
+#: void-install:10617
 msgid "não foi configurado!"
 msgstr ""
 
-#: void-install:10572
+#: void-install:10618
 msgid "Disco não foi configurado!"
 msgstr ""
 
-#: void-install:10573
+#: void-install:10619
 msgid "Filesystem não foi configurado!"
 msgstr ""
 
-#: void-install:10574
+#: void-install:10620
 msgid "Bootloader não foi configurado!"
 msgstr ""
 
-#: void-install:10575
+#: void-install:10621
 msgid ""
 "Limine não é compatível com tabela MBR: precisa de uma partição FAT para o /"
 "boot, que este layout não cria. Escolha GRUB, ou troque a tabela de partição "
 "para GPT."
 msgstr ""
 
-#: void-install:10576
+#: void-install:10622
 msgid "Teclado não foi configurado!"
 msgstr ""
 
-#: void-install:10577
+#: void-install:10623
 msgid "Timezone não foi configurado!"
 msgstr ""
 
-#: void-install:10578
+#: void-install:10624
 msgid "Gerenciador de Janelas não foi configurado!"
 msgstr ""
 
-#: void-install:10579
+#: void-install:10625
 msgid "Rede wifi não foi configurado!"
 msgstr ""
 
-#: void-install:10580
+#: void-install:10626
 msgid "Usuário não foi configurado!"
 msgstr ""
 
-#: void-install:10581
+#: void-install:10627
 msgid "Selecionar sistema de áudio"
 msgstr ""
 
-#: void-install:10619
+#: void-install:10667 void-install:10738
 msgid "Aguarde, instalando..."
 msgstr ""
 
-#: void-install:10621
+#: void-install:10668 void-install:10740
 msgid "Aguarde, computando arquivos para instalar"
 msgstr ""
 
-#: void-install:10631
+#: void-install:10679 void-install:10750
 msgid "*** AVISO ***"
 msgstr ""
 
-#: void-install:10632
+#: void-install:10680 void-install:10751
 msgid "Tamanho da partição destino é menor que o necessário"
 msgstr ""
 
-#: void-install:10633
+#: void-install:10681 void-install:10752
 msgid "Partição destino"
 msgstr ""
 
-#: void-install:10634
+#: void-install:10682 void-install:10753
 msgid "Tamanho disponível"
 msgstr ""
 
-#: void-install:10635
+#: void-install:10683 void-install:10754
 msgid "Tamanho necessário"
 msgstr ""
 
-#: void-install:10636
+#: void-install:10684 void-install:10755
 msgid "Sistema destino poderá não funcionar, continuar?"
 msgstr ""
 
-#: void-install:10662
+#: void-install:10707 void-install:10781
 msgid "Falta"
 msgstr ""
 
-#: void-install:10662
+#: void-install:10707 void-install:10781
 msgid "para completar a tarefa"
 msgstr ""
 
-#: void-install:10663
+#: void-install:10708 void-install:10782
 msgid "Destino"
 msgstr ""
 
-#: void-install:10664
+#: void-install:10709 void-install:10783
 msgid "Disponivel"
 msgstr ""
 
-#: void-install:10665
+#: void-install:10710 void-install:10784
 msgid "Total"
 msgstr ""
 
-#: void-install:10666
+#: void-install:10711 void-install:10785
 msgid "Copiado"
 msgstr ""
 
-#: void-install:10667
+#: void-install:10711
+msgid "de"
+msgstr ""
+
+#: void-install:10711
+msgid "arquivos"
+msgstr ""
+
+#: void-install:10712 void-install:10786
 msgid "Arquivo"
 msgstr ""
 
-#: void-install:10748
+#: void-install:10868
 msgid "É necessário reparticionar o disco do zero para continuar."
 msgstr ""
 
-#: void-install:10960
+#: void-install:11080
 msgid "O script já está em execução (PID: %s)."
 msgstr ""
 
-#: void-install:10987
+#: void-install:11107
 msgid ""
 "É fortemente recomendado sincronizar e atualizar este utilitário antes da "
 "instalação."
 msgstr ""
 
-#: void-install:10987
+#: void-install:11107
 msgid "Deseja proceder ?"
 msgstr ""
 
-#: void-install:10988
+#: void-install:11108
 msgid "Aguarde alguns instantes, sincronizando e atualizando..."
 msgstr ""
 
-#: void-install:10990
+#: void-install:11110
 msgid "Reiniciando o script pela primeira vez..."
 msgstr ""
 
-#: void-install:10998
+#: void-install:11118
 msgid "A atualização falhou."
 msgstr ""
 
-#: void-install:10999
+#: void-install:11119
 msgid "Prosseguindo com a versão atual do instalador (v%s)."
 msgstr ""
 
-#: void-install:11003
+#: void-install:11123
 msgid ""
 "Pacote de atualização indisponível nos repositórios configurados — "
 "prosseguindo com a versão atual do instalador"
 msgstr ""
 
-#: void-install:11036
+#: void-install:11156
 msgid "Testando repositórios do VoidBR..."
 msgstr ""
 
-#: void-install:11046
+#: void-install:11166
 msgid "Testando repositório"
 msgstr ""
 
-#: void-install:11051
+#: void-install:11171
 msgid "Repositório online"
 msgstr ""
 
-#: void-install:11056
+#: void-install:11176
 msgid "Nenhum repositório respondeu"
 msgstr ""
 
-#: void-install:11063
+#: void-install:11183
 msgid "Testando conexão com a internet..."
 msgstr ""
 
-#: void-install:11070
+#: void-install:11190
 msgid "Parece que não há uma rota disponível para a internet."
 msgstr ""
 
-#: void-install:11070
+#: void-install:11190
 msgid "Deseja configurar um Wi-Fi?"
 msgstr ""
 
-#: void-install:11095
+#: void-install:11215
 msgid "Verificando conexão com a internet..."
 msgstr ""
 
-#: void-install:11098
+#: void-install:11218
 msgid "ATUALIZAR PACOTES"
 msgstr ""
 
-#: void-install:11099
+#: void-install:11219
 msgid "Conexão com a internet detectada."
 msgstr ""
 
-#: void-install:11100
+#: void-install:11220
 msgid ""
 "Os pacotes da ISO podem estar desatualizados. Deseja atualizar o bootloader "
 "e os pacotes base pela internet durante a instalação?"
 msgstr ""
 
-#: void-install:11101
+#: void-install:11221
 msgid ""
 "Se não, a instalação usa somente o que já vem no sistema live (100% offline)."
 msgstr ""
 
-#: void-install:11105
+#: void-install:11225
 msgid "Sem conexão com a internet — instalação local seguirá 100% offline."
 msgstr ""

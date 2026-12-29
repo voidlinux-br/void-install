@@ -4,7 +4,7 @@
 #
 #  void-install
 #  Created: 2022/12/24
-#  Updated: ter 29 dez 2026 17:09:51 -04
+#  Updated: ter 29 dez 2026 17:52:00 -04
 #
 #  Copyright (c) 2022-2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #  All rights reserved.
@@ -10652,6 +10652,79 @@ sh_execcopia() {
 	DESTINO="$dir_install/"
 	DEST="$dir_install"
 	PONT='|/—\' # Ponteiros de um hélice do lado direito
+	local -i nval=0
+	local -i ncount=0
+	local -i nperc=0
+	local -i nlast_perc=-1
+	local -i nnow=0
+	local -i nlast_time=0
+	local -i TOTALFILES=0
+	local line LASTFILE
+
+	sizeof() { du -s "$1" 2>/dev/null | cut -f1; }
+
+	TITLE="INSTALL"
+	MSG="$(gettext 'Aguarde, instalando...') if=$ORIGEM of=$DESTINO"
+	mensagem "$(gettext 'Aguarde, computando arquivos para instalar')"
+	TOTAL=$(sizeof "$ORIGEM")
+	TOTALGB=$((TOTAL / 1024))
+	# Total de entradas que o rsync -v vai listar (arquivos, diretórios,
+	# links). A barra anda por arquivo copiado, sem rodar du no destino.
+	TOTALFILES=$(find "$ORIGEM" 2>/dev/null | wc -l)
+	((TOTALFILES > 0)) || TOTALFILES=1
+	DISPONIVEL=$(df | grep "${DEST}" | awk '{print $4}' | head -1)
+	DISPONIVEL=$((DISPONIVEL / 1024))
+
+	if ((DISPONIVEL < TOTALGB)); then
+		if ! confmulti "$(gettext '*** AVISO ***')" \
+			"\n$(gettext 'Tamanho da partição destino é menor que o necessário')\n" \
+			"\n$(gettext 'Partição destino')   : ${part}" \
+			"\n$(gettext 'Tamanho disponível') : ${DISPONIVEL}G" \
+			"\n$(gettext 'Tamanho necessário') : ${TOTALGB}G" \
+			"\n\n$(gettext 'Sistema destino poderá não funcionar, continuar?')"; then
+			return 1
+		fi
+	fi
+
+	log="/tmp/${_APP_}.log"
+	[ -e "$log" ] && rm -f "$log"
+
+	# Um único dialog --gauge, alimentado pelo pipe (blocos XXX). Cada linha
+	# do rsync -v é um arquivo copiado: soma 1 e atualiza a tela quando a
+	# porcentagem muda ou a cada 0,1 s ($EPOCHREALTIME, sem processo externo).
+	rsync -rav "$ORIGEM" "$DESTINO" 2>&1 | tee "$log" |
+		while IFS= read -r line; do
+			((++ncount))
+			nperc=$((ncount * 100 / TOTALFILES))
+			((nperc > 100)) && nperc=100
+			nnow=${EPOCHREALTIME/[.,]/}
+			((nperc == nlast_perc && nnow - nlast_time < 100000)) && continue
+			nlast_perc=$nperc
+			nlast_time=$nnow
+			LASTFILE="$line"
+			((nval >= 4)) && nval=0
+			printf 'XXX\n%d\n' "$nperc"
+			printf '%s\n' "$MSG                                       \n$(gettext 'Falta') ${RED}${REVERSE}$((100 - nperc))%${RESET} $(gettext 'para completar a tarefa') \Zb\Z1${PONT:nval:1}\ZB\Zn \
+                                    \n\n$(gettext 'Destino')    : ${BLUE}${REVERSE}${AConfDisk[_DEVICE]}$dir_install${RESET}
+                                    \n$(gettext 'Disponivel') : ${DISPONIVEL}MB\
+                                    \n$(gettext 'Total')      :  ${TOTALGB}MB\
+                                    \n$(gettext 'Copiado')    :  ${BLUE}${REVERSE}${ncount}${RESET} $(gettext 'de') ${TOTALFILES} $(gettext 'arquivos')\
+                                    \n$(gettext 'Arquivo')    : ${LASTFILE}\
+                                    \n"
+			printf 'XXX\n'
+			((nval++))
+		done |
+		${DIALOG} --colors \
+			--title $TITLE \
+			--gauge "$MSG" 13 130 0
+	return 0
+}
+
+sh_execcopia_OLD() {
+	ORIGEM="/run/rootfsbase/"
+	DESTINO="$dir_install/"
+	DEST="$dir_install"
+	PONT='|/—\' # Ponteiros de um hélice do lado direito
 	nVal=0
 
 	sizeof() { du -s "$1" 2>/dev/null | cut -f1; }
@@ -10659,7 +10732,7 @@ sh_execcopia() {
 
 	TITLE="INSTALL"
 	#   INTERVALO=0.001
-	INTERVALO=0.5
+	INTERVALO=0.25
 	#   PORCENTO=0
 	DIR_DESTINO="$DESTINO/${ORIGEM##*/}"
 	MSG="$(gettext 'Aguarde, instalando...') if=$ORIGEM of=$DESTINO"
@@ -10690,7 +10763,7 @@ sh_execcopia() {
 	log="/tmp/${_APP_}.log"
 	[ -e "$log" ] && rm -f "$log"
 
-	rsync -crav "$ORIGEM" "$DESTINO" 1>&2 >"$log" &
+	rsync -rav "$ORIGEM" "$DESTINO" 1>&2 >"$log" &
 	export CPPID=$!
 
 	#  trap sh_trapErro 2 15
@@ -10714,6 +10787,7 @@ sh_execcopia() {
                                     \n" 13 130 0 <<<$PERCENTAGEM
 			((nval++))
 			#           sleep $INTERVALO
+			sleep "$INTERVALO"
 		done
 	)
 	return 0
