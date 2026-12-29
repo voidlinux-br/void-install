@@ -4,7 +4,7 @@
 #
 #  void-install
 #  Created: 2022/12/24
-#  Updated: ter 29 dez 2026 16:49:39 -04
+#  Updated: ter 29 dez 2026 17:09:51 -04
 #
 #  Copyright (c) 2022-2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #  All rights reserved.
@@ -2968,6 +2968,12 @@ sh_remove_files_in_dirs() {
 
 sh_make_user() {
 	local user="${AsUser[cuser]}"
+	local cred_user cred_root
+
+	# Credenciais para o chpasswd, entre aspas simples (cada ' vira '\''),
+	# para que senha com espaço, $, ;, " ou ' chegue inteira ao chpasswd.
+	cred_user=$(printf '%s:%s' "${AsUser[cuser]}" "${AsUser[cpass]}" | sed "s/'/'\\\\''/g")
+	cred_root=$(printf 'root:%s' "${AsUser[cpassroot]}" | sed "s/'/'\\\\''/g")
 
 	sh_cmd_job "$(gettext 'Removendo link do instalador')" "
     find $dir_install/etc/skel -maxdepth 2 -type f \( -name void-install.desktop -o -name voidbr-install.desktop \) -delete
@@ -2987,15 +2993,15 @@ sh_make_user() {
 
 	if [[ -n "${AsUser[cuser]}" ]]; then
 		if [[ -n "${AsUser[cfullname]}" ]]; then
-			sh_chroot_job "${cmsg_CriandoUsuario}: ${AsUser[cuser]} - ${AsUser[cfullname]}" "useradd -m ${AsUser[cuser]} -G ${AsUser[cgroups]} -p ${AsUser[cpass]} -c '${AsUser[cfullname]}'"
+			sh_chroot_job "${cmsg_CriandoUsuario}: ${AsUser[cuser]} - ${AsUser[cfullname]}" "useradd -m ${AsUser[cuser]} -G ${AsUser[cgroups]} -c '${AsUser[cfullname]}'"
 		else
-			sh_chroot_job "${cmsg_CriandoUsuario}: ${AsUser[cuser]} - ${AsUser[cfullname]}" "useradd -m ${AsUser[cuser]} -G ${AsUser[cgroups]} -p ${AsUser[cpass]}"
+			sh_chroot_job "${cmsg_CriandoUsuario}: ${AsUser[cuser]} - ${AsUser[cfullname]}" "useradd -m ${AsUser[cuser]} -G ${AsUser[cgroups]}"
 		fi
-		sh_chroot_job "${cmsg_AjustandoSenhaUsuario}: ${AsUser[cuser]}" "(echo ${AsUser[cuser]}:${AsUser[cpass]}) | chpasswd -m > /dev/null 2>&1"
+		sh_chroot_job "${cmsg_AjustandoSenhaUsuario}: ${AsUser[cuser]}" "printf '%s\\n' '${cred_user}' | chpasswd"
 	fi
 
 	if [[ -n "${AsUser[cpassroot]}" ]]; then
-		sh_chroot_job "${cmsg_AjustandoSenhaUsuario}: root" "(echo root:${AsUser[cpassroot]}) | chpasswd -m > /dev/null 2>&1"
+		sh_chroot_job "${cmsg_AjustandoSenhaUsuario}: root" "printf '%s\\n' '${cred_root}' | chpasswd"
 		sh_chroot_job "${cmsg_AtivandoBashUsuario}: root" "chsh -s /bin/bash root"
 	fi
 
