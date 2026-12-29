@@ -4,7 +4,7 @@
 #
 #  void-install
 #  Created: 2022/12/24
-#  Updated: qua 09 dez 2026 23:25:05 -04
+#  Updated: ter 29 dez 2026 16:49:39 -04
 #
 #  Copyright (c) 2022-2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #  All rights reserved.
@@ -61,7 +61,7 @@ shopt -s extglob
 
 #system
 readonly APP="${0##*/}"
-readonly _VERSION_='3.11.28-20261209'
+readonly _VERSION_='3.12.29-20261229'
 declare -g DEPENDENCIES=(dialog rsync awk tar sed cat grep sort tr
 	chroot blkid fdisk parted lsblk curl xz tee
 	mkfs.vfat mkfs.xfs mkfs.ntfs mkfs.jfs mkfs.btrfs mkfs.f2fs mkfs.nilfs2
@@ -151,6 +151,7 @@ declare LCOSMIC=false
 declare LMANGO=false
 declare LHYPRLAND=false
 declare LRIVER=false
+declare LLABWC=false
 declare LUMBRIEL=false
 declare LGNOME=false
 declare LMETA=false
@@ -975,6 +976,7 @@ sh_touchConf() {
 		declare -p LMANGO
 		declare -p LHYPRLAND
 		declare -p LRIVER
+		declare -p LLABWC
 		declare -p LGNOME
 		declare -p LMETA
 		declare -p LXORG
@@ -3714,6 +3716,15 @@ sh_river_meta_package() {
 	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
 }
 
+sh_labwc_meta_package() {
+	local DE='LABWC Desktop'
+	local apkgs=(voidbr-labwc)
+	apkgs+=(voidbr-base-config)
+	apkgs+=(voidbr-labwc-config)
+
+	sh_install_pkgs_in_chroot "$(gettext 'Instalando') ${DE}" "${apkgs[*]}"
+}
+
 sh_mate_meta_package() {
 	local DE='MATE Desktop'
 	local apkgs=(voidbr-mate)
@@ -5967,6 +5978,7 @@ sh_choose_wm() {
 	aWm[fluxbox]="Fluxbox"
 	aWm[hyprland]="Hyprland"
 	aWm[i3]="I3"
+	aWm[labwc]="Labwc"
 	aWm[lxde]="Lxde"
 	aWm[sway]="Sway"
 	aWm[mango]="Mango"
@@ -6001,6 +6013,7 @@ sh_choose_wm() {
 		gnome "${aWm[gnome]}" "${aFlag[gnome]}" \
 		hyprland "${aWm[hyprland]}" "${aFlag[hyprland]}" \
 		i3 "${aWm[i3]}" "${aFlag[i3]}" \
+		labwc "${aWm[labwc]}" "${aFlag[labwc]}" \
 		lxde "${aWm[lxde]}" "${aFlag[lxde]}" \
 		mango "${aWm[mango]}" "${aFlag[mango]}" \
 		mate "${aWm[mate]}" "${aFlag[mate]}" \
@@ -6032,6 +6045,7 @@ sh_choose_wm() {
 	LMANGO=false
 	LHYPRLAND=false
 	LRIVER=false
+	LLABWC=false
 	LGNOME=false
 	LXORG=false
 	LSERVER=false
@@ -6049,6 +6063,7 @@ sh_choose_wm() {
 		_WM="$_realwm"
 		LONLY_TTY=false
 		AConfAudio[_AUDIOSERVER]="Pipewire"
+		# gerenciador de login: sddm em todos os sabores; umbriel e cosmic usam greetd
 		case "$_realwm" in
 		umbriel)
 			_DISPLAYMANAGER="greetd"
@@ -6080,49 +6095,54 @@ sh_choose_wm() {
 			LRIVER=true
 			LMETA=true
 			;;
+		labwc)
+			_DISPLAYMANAGER="sddm"
+			LLABWC=true
+			LMETA=true
+			;;
 		gnome)
 			_DISPLAYMANAGER="sddm"
 			LGNOME=true
 			LMETA=true
 			;;
 		xfce)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		i3)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		fluxbox)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		bspwm)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		lxde)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		plasma)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		enlightenment)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		mate)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		cinnamon)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=true
 			;;
 		*)
-			_DISPLAYMANAGER="lightdm"
+			_DISPLAYMANAGER="sddm"
 			LMETA=false
 			;;
 		esac
@@ -6230,7 +6250,7 @@ sh_choose_custom_packages() {
 		sh_custom_add 'microsoft-edge-stable-bin' "$(gettext 'Navegador da Microsoft, de visual simples, mais rápido e seguro')"
 		sh_custom_add 'opera' "$(gettext 'Navegador rápido, seguro e fácil de usar')"
 		sh_custom_add 'qutebrowser' "$(gettext 'Navegador focado no teclado, com interface mínima')"
-		sh_custom_add 'vivaldi' "$(gettext 'Navegador avançado, feito para usuários exigentes')"
+		sh_custom_add 'vivaldi-bin' "$(gettext 'An advanced browser made with the power user in mind (binary release)')"
 	fi
 
 	topico="$(gettext 'Escritório')"
@@ -6756,7 +6776,8 @@ sh_choose_dm() {
 	LDM=true
 	_DISPLAYMANAGER="$dm"
 
-	if $LHYPRLAND || $LSWAY || $LMANGO || $LRIVER || $LGNOME; then
+	# sddm em todos os sabores, menos umbriel e cosmic (greetd, logo abaixo)
+	if ! $LUMBRIEL && ! $LCOSMIC; then
 		if [[ "$dm" != "None" && "$dm" != "sddm" ]]; then
 			if conf "=== ${cmsg_Dm^^} ===" \
 				"\n${BOLD}${CYAN}$(gettext "É aconselhável escolhar sddm para compatibilidade")" \
@@ -7568,6 +7589,7 @@ sh_get_session_name() {
 		[gnome]=gnome
 		[hyprland]=hyprland
 		[i3]=i3
+		[labwc]=voidbr-labwc
 		[lxde]=LXDE
 		[mango]=mango
 		[mate]=mate
@@ -7586,6 +7608,8 @@ sh_get_session_name() {
 		if [[ "$x" = "local" ]]; then
 			SESSION_NAME="$(sh_get_edition)"
 			SESSION_NAME="${SESSION_NAME,,}"
+			# EDITION nem sempre é o nome do .desktop (labwc → voidbr-labwc, lxde → LXDE)
+			SESSION_NAME="${aSession[$SESSION_NAME]:-$SESSION_NAME}"
 			break
 		fi
 		if [[ -n "${aSession[$x]}" ]]; then
@@ -7670,7 +7694,7 @@ User=$user
 Session=$session
 EOF
 
-	if $LHYPRLAND || $LSWAY || $LMANGO || $LRIVER || $LGNOME || $LUMBRIEL || $LCOSMIC; then
+	if $LHYPRLAND || $LSWAY || $LMANGO || $LRIVER || $LLABWC || $LGNOME || $LUMBRIEL || $LCOSMIC; then
 		sed -i '/^\[General\]/,/^\[/{
     /^\[/!b
     /^\[General\]/!i\
@@ -7945,6 +7969,7 @@ sh_install_DE() {
 		"bspwm") sh_bspwm_meta_package ;;
 		"lxde") sh_lxde_meta_package ;;
 		"river") sh_river_meta_package ;;
+		"labwc") sh_labwc_meta_package ;;
 		"i3") sh_i3_meta_package ;;
 		"enlightenment") sh_enlightenment_meta_package ;;
 		"fluxbox") sh_fluxbox_meta_package ;;
